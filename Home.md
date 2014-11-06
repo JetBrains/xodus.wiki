@@ -4,7 +4,7 @@ Welcome to JetBrains Xodus. These wiki pages provide a brief introduction to Xod
 
 ### Overview
 
-Xodus is transactional schemaless embedded pure-java high performant database. It is successfully used in several JetBrains server-side products, one of them is [YouTrack|https://www.jetbrains.com/youtrack].
+Xodus is transactional schemaless embedded pure-java high performant database. It is successfully used in several JetBrains server-side products, one of them is [YouTrack](http://www.jetbrains.com/youtrack).
 * Xodus transactions have a full set of properties that guarantee that they are processed reliably: atomicity, consistency, isolation & durability. Therefore Xodus is a general-purpose database which can be used in traditional database applications having high requirements to consistency and isolation.
 * On the other hand Xodus is schemaless, and that makes it disparate to traditional database applications which require database schema. Xodus is enough flexible to avoid migrations, schema refactorings, etc. That makes developer's life much easier when applications should be compatible with different versions of database.
 * Embedded database exists within your application. Main features of embedded database are zero deployment and zero administration. It requires no dedicated server to store and access data (like SQL server) which is necessary to deploy and administer. Applications that use Xodus have no overhead on establishing connections with database server, SQL parsing, etc.
@@ -18,7 +18,7 @@ Snapshot isolation follows from the log-structured design of Xodus. In log-struc
 
 ##### Performance
 
-Main JetBrains' YouTrack instance (http://youtrack.jetbrains.com) contains issues database for more than 10 years. Total number of issues is near one million, physical database size exceeds 80Gb. YouTrack runs on a moderate 8-CPU server with Java heap 20Gb. Xodus provides outstading performance due to quite compact data storing, lock-free reads and lock-free optimistic writes, intelligent lock-free caching.
+[Main JetBrains' YouTrack instance](http://youtrack.jetbrains.com) contains issues database for more than 10 years. Total number of issues is near one million, physical database size exceeds 80Gb. YouTrack runs on a moderate 8-CPU server with Java heap 20Gb. Xodus provides outstading performance due to quite compact data storing, lock-free reads and lock-free optimistic writes, intelligent lock-free caching.
 
 ### Kinds of API
 

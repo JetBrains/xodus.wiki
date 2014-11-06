@@ -22,9 +22,12 @@ Snapshot isolation follows from the log-structured design of Xodus. In log-struc
 
 ### Kinds of API
 
-There are three essencially different ways to deal with data, which give three different kinds of API. 
-1. Environment represents a transactional key-value storage placed on a physical storage.
-2. Entity Store describes data model as a kit of named entities with named properties and named entity relations.
-3. Virtual File System transactionally deals with files and streams.
+There are three essencially different ways to deal with data, which give three different kinds of API.
+
+1. Environments represent a transactional key-value storage placed on a physical storage.
+2. Entity Stores describe data model as a kit of named entities with named properties and named entity relations.
+3. Virtual File Systems transactionally deal with files and streams.
 
 ### Getting started
+
+Before you start coding, chose API layer most suitable for your application needs. The choice will determine the set of artifacts which your application will depend on. Whichever API you chose, your application will depend on `utils`, `openAPI` and `compress` jars.

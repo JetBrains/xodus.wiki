@@ -10,9 +10,9 @@ Xodus is transactional schemaless embedded pure-java high performant database. I
 
 ##### Snapshot Isolation
 
-Xodus supports the only isolation level, _snapshot isolation_. It doesn't allow dirty reads, read-committed, repetable-read or serializable isolation. In a transaction, snapshot isolation guarantees that all reads will see a consistent snapshot of the whole database.
+Xodus supports the only isolation level, [_snapshot isolation_](http://en.wikipedia.org/wiki/Snapshot_isolation). It doesn't allow dirty reads, read-committed, repetable-read or serializable isolation. In a transaction, snapshot isolation guarantees that all reads will see a consistent snapshot of the whole database.
 
-Snapshot isolation follows from the log-structured design of Xodus. In log-structured databases, all changes are written sequentially in a log, which is an infinite sequence of .xd files. Any data stored in the log will never be modified. So any change is appended to the log creating new version of the data. Any committed transaction creates new snapshot (version) of the database, and any new transaction created just after commit holds (references) this snapshot. Thus, any Xodus database can be represented as a persistent functional data structure which naturally provides lock-free multi-version concurrency control (MVCC).
+Snapshot isolation follows from the [log-structured](http://en.wikipedia.org/wiki/Log-structured_file_system) design of Xodus. In log-structured databases, all changes are written sequentially in a log. In Xodus, this log is an infinite sequence of .xd files. Any data stored in the log will never be modified. So any change is appended to the log creating new version of the data. Any committed transaction creates new snapshot (version) of the database, and any new transaction created just after commit holds (references) this snapshot. Thus, any Xodus database can be represented as a persistent functional data structure which naturally provides lock-free multi-version concurrency control ([MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)).
 
 ##### Performance
 

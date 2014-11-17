@@ -1,5 +1,3 @@
-## Introduction to JetBrains Xodus
-
 Welcome to JetBrains Xodus. These wiki pages provide a brief introduction to Xodus concepts and features. Xodus stands for _exodus_, whatever that means, and is pronounced as _exodus_. Xodus is licensed under the [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
 
 ### Overview

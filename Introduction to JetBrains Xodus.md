@@ -28,4 +28,38 @@ There are three essencially different ways to deal with data, which give three d
 
 ### Getting started
 
-Before you start coding, chose API layer most suitable for your application needs. The choice will determine the set of artifacts which your application will depend on. Whichever API you chose, your application will depend on `xodus-utils`, `xodus-openAPI` and `xodus-compress` jars.
+Before you start coding, chose API layer most suitable for your application needs. The choice will determine the set of artifacts which your application will depend on. Whichever API you chose, you have to create an instance of `Environment`:
+
+    final Environment env = Environments.newInstance("/Users/me/.myAppData");
+
+All the Environment data will be phisycally stored in the `/Users/me/.myAppData` directory. Then you are to create a named `store` that will contain your data:
+
+    final Store store = env.computeInTransaction(new TransactionalComputable<Store>() {
+        @Override
+        public Store compute(@NotNull final Transaction txn) {
+            return env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES, txn);
+        }
+    });
+
+Here a transactional closure is used as a simplest way to manage transactions and updates within transaction. One you get `Store` object you can put/get data into/from it. On the Environment layer all data is binary and untyped, and it is represented by `ByteIterable` instances. ByteIterable is a kind of byte array or `Iterable<Byte>`. Prepare data and proceed with a closure to put it into the store:
+
+    final ByteIterable key = StringBinding.stringToEntry("myKey");
+    final ByteIterable value = StringBinding.stringToEntry("myValue");
+
+    env.executeInTransaction(new TransactionalExecutable() {
+        @Override
+        public void execute(@NotNull final Transaction txn) {
+            store.put(txn, key, value);
+        }
+    });
+
+You may notice that here we used TransactionalExecutable closure instead of TransactionalComputable one. The only difference is that TransactionalExecutable doesn't allow to return a value whereas TransactionalComputable does. Then get data like this:
+
+    env.computeInReadonlyTransaction(new TransactionalComputable<ByteIterable>() {
+        @Override
+        public ByteIterable compute(@NotNull final Transaction txn) {
+            return store.get(txn, key);
+        }
+    });
+
+Using Environments, you can manage transactions in a more sophisticated manner and implement more complex data interoperation and control flow. After you stopped using Environment invoke `env.close()`.

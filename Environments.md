@@ -11,7 +11,7 @@ This is the simplest way to open Environment. It is the same as:
     final Environment env = Environments.newInstance(new File("/Users/me/.myAppData"));
 
 These methods open existing database or create the new one in the directory passed as a parameter. It's impossible to share single database directory amongst different environments. An attempt to do this (from within any process, current or not) will fail.
-The methods create environments with default _EnvironmentConfig_. EnvironmentConfig aggregates settings wich control envoronment's behaviour. E.g., to open an environment with disabled garbage collector proceed like the following:
+The methods create environments with default _EnvironmentConfig_. EnvironmentConfig aggregates settings which control environment's behaviour. E.g., to open an environment with disabled garbage collector proceed like the following:
 
     final EnvironmentConfig config = new EnvironmentConfig();
     config.setGcEnabled(false);

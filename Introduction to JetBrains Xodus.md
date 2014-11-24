@@ -41,7 +41,7 @@ All the Environment data will be phisycally stored in the `/Users/me/.myAppData`
         }
     });
 
-Here a transactional closure is used as a simplest way to manage transactions and updates within transaction. One you get `Store` object you can put/get data into/from it. On the Environment layer all data is binary and untyped, and it is represented by `ByteIterable` instances. ByteIterable is a kind of byte array or `Iterable<Byte>`. Prepare data and proceed with a closure to put it into the store:
+Here a transactional closure is used as the simplest way to manage transactions and updates within transaction. Once you get `Store` object you can put/get data into/from it. On the Environment layer, all data is binary and untyped, and it is represented by the `ByteIterable` instances. ByteIterable is a kind of byte array or `Iterable<Byte>`. Prepare data and proceed with a closure to put it into the store:
 
     final ByteIterable key = StringBinding.stringToEntry("myKey");
     final ByteIterable value = StringBinding.stringToEntry("myValue");
@@ -63,3 +63,26 @@ You may notice that here we used TransactionalExecutable closure instead of Tran
     });
 
 Using Environments, you can manage transactions in a more sophisticated manner and implement more complex data interoperation and control flow. After you stopped using Environment invoke `env.close()`.
+
+#### Managing Dependencies
+
+Xodus artifacts are published to [Maven Central repository](http://search.maven.org). Currently, only the "1.0-SNAPSHOT" version is available. To use snapshot versions, you have to specify url of the repository for snapshots. Suppose, you are using Gradle, then it is enough to define repositories in your project as follows:
+
+    repositories {
+        mavenCentral()  // for release artifacts
+        maven {         // for snapshot artifacts
+            url 'https://oss.sonatype.org/content/groups/public'
+        }
+    }
+
+To build the sample above, you just have to define dependecy on the 'xodus-environment':
+
+    dependencies {
+        compile group: 'org.jetbrains.xodus', name: 'xodus-environment', version: '1.0-SNAPSHOT'
+    }
+
+Shorter declaration is also ok:
+
+    dependencies {
+        compile 'org.jetbrains.xodus:xodus-environment:1.0-SNAPSHOT'
+    }

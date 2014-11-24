@@ -92,17 +92,17 @@ A shorter definition is also ok:
 To work with [Entity Stores](), make you project dependent on the `xodus-entity-store` artifacts:
 
     dependencies {
-        compile group: 'org.jetbrains.xodus', name: 'xodus-entity-store', version: '1.0-SNAPSHOT'
+        compile 'org.jetbrains.xodus:xodus-entity-store:1.0-SNAPSHOT'
     }
 
 If your project essentially consists of API and implementation parts (projects, midules, etc.) you probably should define different dependecies for them. If you use [Environments](https://github.com/JetBrains/xodus/wiki/Environments) or [Entity Stores](), it is enough to make your API part dependent on the `xodus-openAPI` artifacts only:
 
     dependencies {
-        compile group: 'org.jetbrains.xodus', name: 'xodus-open', version: '1.0-SNAPSHOT'
+        compile 'org.jetbrains.xodus:xodus-openAPI:1.0-SNAPSHOT'
     }
 
 Xodus openAPI contains definitions of interfaces and abstract classes sufficient to work with these two layers. As for Virtual File System, its interface is quite simple and self-contained and can be described in terms of `java.io` API, whereas implementation should depend on the `xodus-vfs` artifacts:
 
     dependencies {
-        compile group: 'org.jetbrains.xodus', name: 'xodus-vfs', version: '1.0-SNAPSHOT'
+        compile 'org.jetbrains.xodus:xodus-vfs:1.0-SNAPSHOT'
     }

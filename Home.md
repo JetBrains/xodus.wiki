@@ -40,7 +40,7 @@ Due to append-only modifications, any modified data record becomes outdated, and
 There are three essencially different ways to deal with data, which give three different kinds of API or _API layers_.
 
 #### Environments
-[Environments](https://github.com/JetBrains/xodus/wiki/Environments) represent a transactional key-value storage placed on a physical storage. [Environments](https://github.com/JetBrains/xodus/wiki/Environments) API represents the lowest-level API which is used by other layers, [Entity Stores]() and [VFS](). 
+[Environments](https://github.com/JetBrains/xodus/wiki/Environments) represent a transactional key-value storage placed on a physical storage. [Environments](https://github.com/JetBrains/xodus/wiki/Environments) API is the lowest-level API. It is used by other layers, [Entity Stores]() and [VFS](). 
 
 #### Entity Stores
 [Entity Stores]() describe data model as a kit of named entities with named properties and named entity relations. 

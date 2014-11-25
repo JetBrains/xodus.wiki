@@ -2,6 +2,17 @@
 
 Welcome to JetBrains Xodus. These wiki pages provide a brief introduction to Xodus concepts and features. Xodus stands for _exodus_, whatever that means, and is pronounced as _exodus_. Xodus is licensed under the [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
 
+[Overview](https://github.com/JetBrains/xodus/wiki#overview)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Snapshot Isolation](https://github.com/JetBrains/xodus/wiki#snapshot-isolation)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Garbage Collector](https://github.com/JetBrains/xodus/wiki#garbage-collector)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Performance](https://github.com/JetBrains/xodus/wiki#performance)
+<p>[Kinds of API](https://github.com/JetBrains/xodus/wiki#kinds-of-api)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Environments](https://github.com/JetBrains/xodus/wiki#environments)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Entity Stores](https://github.com/JetBrains/xodus/wiki#entity-stores)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Virtual File Systems](https://github.com/JetBrains/xodus/wiki#virtual-file-systems)
+<p>[Getting Started](https://github.com/JetBrains/xodus/wiki#getting-started)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Managing Dependencies](https://github.com/JetBrains/xodus/wiki#managing-dependencies)
+
 ### Overview
 
 Xodus is transactional schemaless embedded pure-java high performant database. It is successfully used in several JetBrains server-side products, one of them is [YouTrack](http://www.jetbrains.com/youtrack).
@@ -14,7 +25,11 @@ Xodus is transactional schemaless embedded pure-java high performant database. I
 
 Xodus supports the only isolation level, [_snapshot isolation_](http://en.wikipedia.org/wiki/Snapshot_isolation). It doesn't allow dirty reads, read-committed, repetable-read or serializable isolation. In a transaction, snapshot isolation guarantees that all reads will see a consistent snapshot of the whole database.
 
-Snapshot isolation follows from the [log-structured](http://en.wikipedia.org/wiki/Log-structured_file_system) design of Xodus. In log-structured databases, all changes are written sequentially in a log. In Xodus, this log is an infinite sequence of .xd files. Any data stored in the log will never be modified. So any change is appended to the log creating new version of the data. Any committed transaction creates new snapshot (version) of the database, and any new transaction created just after commit holds (references) this snapshot. Thus, any Xodus database can be represented as a persistent functional data structure which naturally provides lock-free multi-version concurrency control ([MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)).
+Snapshot isolation follows from the [log-structured](http://en.wikipedia.org/wiki/Log-structured_file_system) design of Xodus. In log-structured databases, all changes are written sequentially in a log. In Xodus, this log is an infinite sequence of .xd files. Any data stored in the log will never be modified, any change is appended to the log creating new version of the data. Any committed transaction creates new snapshot (version) of the database, and any new transaction created just after commit holds (references) this snapshot. Thus, any Xodus database can be represented as a persistent functional data structure which naturally provides lock-free multi-version concurrency control ([MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)).
+
+##### Garbage Collector
+
+Due to append-only modifications, any modified data record becomes outdated, and it will no longer be used. Thus such records are just garbage, and the database should compact itself in order to keep its suitable physical size. In Xodus, you don't need to worry about that, since it collects garbage in background. In most cases, GC works seamlessly with default settings in a single background thread. GC tries to balance between the need to maintain the database size and the need to affect user transactions as little as possible. In particular cases, GC can be tuned with a set of additional properties.
 
 ##### Performance
 
@@ -22,11 +37,16 @@ Snapshot isolation follows from the [log-structured](http://en.wikipedia.org/wik
 
 ### Kinds of API
 
-There are three essencially different ways to deal with data, which give three different kinds of API.
+There are three essencially different ways to deal with data, which give three different kinds of API or _API layers_.
 
-1. [Environments](https://github.com/JetBrains/xodus/wiki/Environments) represent a transactional key-value storage placed on a physical storage.
-2. Entity Stores describe data model as a kit of named entities with named properties and named entity relations.
-3. Virtual File Systems transactionally deal with files and streams.
+#### Environments
+[Environments](https://github.com/JetBrains/xodus/wiki/Environments) represent a transactional key-value storage placed on a physical storage. [Environments](https://github.com/JetBrains/xodus/wiki/Environments) API represents the lowest-level API which is used by other layers, [Entity Stores]() and [VFS](). 
+
+#### Entity Stores
+[Entity Stores]() describe data model as a kit of named entities with named properties and named entity relations. 
+
+#### Virtual File Systems 
+Virtual File Systems (VFS) transactionally deal with files and streams.
 
 ### Getting started
 
@@ -106,3 +126,11 @@ Xodus openAPI contains definitions of interfaces and abstract classes sufficient
     dependencies {
         compile 'org.jetbrains.xodus:xodus-vfs:1.0-SNAPSHOT'
     }
+
+This can be presented with the following table:
+<br><table>
+<tr><td></td><th>API Dependencies</th><th>Implementation Dependencies</th></tr>
+<tr><th>Environments</th><td>xodus-openAPI</td><td>xodus-environment</td></tr>
+<tr><th>Entity Stores</th><td>xodus-openAPI</td><td>xodus-entity-store</td></tr>
+<tr><th>VFS</th><td><i>java.io</i> API</td><td>xodus-vfs</td></tr>
+</table>

@@ -18,7 +18,7 @@ Welcome to JetBrains Xodus. These wiki pages provide a brief introduction to Xod
 Xodus is transactional schemaless embedded pure-java high performant database. It is successfully used in several JetBrains server-side products, one of them is [YouTrack](http://www.jetbrains.com/youtrack).
 * It is written in Java and only Java. So Xodus is postable as Java is, and any application written in Java that uses Xodus is portable to any platform which is able to run Java virtual machine.
 * Xodus transactions have a full set of properties that guarantee that they are processed reliably: atomicity, consistency, isolation & durability. Therefore Xodus is a general-purpose database which can be used in traditional database applications having high requirements to consistency and isolation.
-* On the other hand Xodus is schemaless, and that makes it disparate to traditional database applications which require database schema. Xodus is enough flexible to avoid migrations, schema refactorings, etc. That makes developer's life much easier when applications should be compatible with different versions of database.
+* On the other hand Xodus is schemaless, and that makes it disparate to traditional database applications which require database schema. Xodus is agile to avoid migrations, schema refactorings, etc. That makes developer's life much easier when applications should be compatible with different versions of database.
 * Embedded database exists within your application. Main features of embedded database are zero deployment and zero administration. It requires no dedicated server to store and access data (like SQL server) which is necessary to deploy and administer. Applications that use Xodus have no overhead on establishing connections with database server, SQL parsing, etc.
 
 ##### Snapshot Isolation
@@ -40,13 +40,13 @@ Due to append-only modifications, any modified data record becomes outdated, and
 There are three essencially different ways to deal with data, which give three different kinds of API or _API layers_.
 
 #### Environments
-[Environments](https://github.com/JetBrains/xodus/wiki/Environments) represent a transactional key-value storage placed on a physical storage. [Environments](https://github.com/JetBrains/xodus/wiki/Environments) API is the lowest-level API. It is used by other layers, [Entity Stores]() and [VFS](). 
+[Environment](https://github.com/JetBrains/xodus/wiki/Environments) is a transactional key-value storage. Any environment consists of arbitrary number of named _stores_. Key-value pairs can be put, got and deleted from stores. A _cursor_ can be opened over a store. Cursors allow to enumerate key-value pairs in any direction, navigate within store by different criteria. Environments API is the lowest-level API of Xodus, it is used by other layers, [Entity Stores]() and [VFS](). 
 
 #### Entity Stores
-[Entity Stores]() describe data model as a kit of named entities with named properties and named entity relations. 
+[Entity Store]() describes data model as a kit of typed entities with named properties (attributes) and named entity relations (links). Type of entity is specified during its creation as a string value. A property value can only be `java.lang.Comparable`. By default only `Boolean`, `Byte`, `Double`, `Float`, `Integer`, `Long`, `Short` and `String` property values are supported. Custom Comparable types can be added. Links can be established between arbitrary entities with arbitrary cardinality. There are different kinds of queries: searching for property values, ranges, traversing links, sorting, etc. Complex queries can be composed by means of operations on sets: `intersect`, `union` and `minus`.
 
 #### Virtual File Systems 
-Virtual File Systems (VFS) transactionally deal with files and streams.
+[Virtual File System]() (VFS) transactionally deals with files and streams. Here you can create, rename and delete virtual file, and open streams for reading it or writing into it. Xodus has an example of using the VFS layer: class `ExodusDirectory` from `xodus-lucene-directory` implements [Lucene](http://lucene.apache.org)'s core absract class `Directory`. This allows to put and maintain Lucene text index files directly within a Xodus database.
 
 ### Getting started
 

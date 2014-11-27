@@ -15,17 +15,17 @@ Welcome to JetBrains Xodus. These wiki pages provide a brief introduction to Xod
 
 ### Overview
 
-Xodus is transactional schemaless embedded pure-java high performant database. It is successfully used in several JetBrains server-side products, one of them is [YouTrack](http://www.jetbrains.com/youtrack).
-* It is written in Java and only Java. So Xodus is postable as Java is, and any application written in Java that uses Xodus is portable to any platform which is able to run Java virtual machine.
-* Xodus transactions have a full set of properties that guarantee that they are processed reliably: atomicity, consistency, isolation & durability. Therefore Xodus is a general-purpose database which can be used in traditional database applications having high requirements to consistency and isolation.
-* On the other hand Xodus is schemaless, and that makes it disparate to traditional database applications which require database schema. Xodus is agile to avoid migrations, schema refactorings, etc. That makes developer's life much easier when applications should be compatible with different versions of database.
-* Embedded database exists within your application. Main features of embedded database are zero deployment and zero administration. It requires no dedicated server to store and access data (like SQL server) which is necessary to deploy and administer. Applications that use Xodus have no overhead on establishing connections with database server, SQL parsing, etc.
+Xodus is a transactional schema-less embedded high-performing database written in Java. It is being successfully used in several JetBrains server-side products – [YouTrack](http://www.jetbrains.com/youtrack) is one of them.
+* It is written in Java which means that Xodus will run on any platform that is able to run a Java virtual machine.
+* Xodus transactions have a full set of properties that guarantee reliability: atomicity, consistency, isolation & durability. Therefore Xodus is a general-purpose database that can be used in traditional database applications having high requirements for consistency and isolation.
+* On the other hand, Xodus is schema-less which makes it different from traditional database applications that require a schema. Xodus is agile to avoid migrations, schema refactorings, etc. That makes developers lives much easier when applications are required to be compatible with different versions of the database.
+* Embedded database runs inside your application. Main features of embedded database are zero deployment and zero administration. It requires no dedicated server to store and access data. Applications that use Xodus have no overhead on establishing connections with database server, SQL parsing, etc.
 
 ##### Snapshot Isolation
 
-Xodus supports the only isolation level, [_snapshot isolation_](http://en.wikipedia.org/wiki/Snapshot_isolation). It doesn't allow dirty reads, read-committed, repetable-read or serializable isolation. In a transaction, snapshot isolation guarantees that all reads will see a consistent snapshot of the whole database.
+Xodus supports the only isolation level, [_snapshot isolation_](http://en.wikipedia.org/wiki/Snapshot_isolation). It doesn't allow dirty reads, read-committed, repeatable-read or serializable isolation. In a transaction, snapshot isolation guarantees that all reads will see a consistent snapshot of the whole database.
 
-Snapshot isolation follows from the [log-structured](http://en.wikipedia.org/wiki/Log-structured_file_system) design of Xodus. In log-structured databases, all changes are written sequentially in a log. In Xodus, this log is an infinite sequence of .xd files. Any data stored in the log will never be modified, any change is appended to the log creating new version of the data. Any committed transaction creates new snapshot (version) of the database, and any new transaction created just after commit holds (references) this snapshot. Thus, any Xodus database can be represented as a persistent functional data structure which naturally provides lock-free multi-version concurrency control ([MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)).
+Snapshot isolation follows from the [log-structured](http://en.wikipedia.org/wiki/Log-structured_file_system) design of Xodus. In log-structured databases, all changes are written sequentially to a log. In Xodus, this log is an infinite sequence of .xd files. Any data stored in the log will never be modified, any change is appended to the log creating new version of the data. Any committed transaction creates new snapshot (version) of the database, and any new transaction created just after commit holds (references) this snapshot. Thus, any Xodus database can be represented as a persistent functional data structure which naturally provides lock-free multi-version concurrency control ([MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)).
 
 ##### Garbage Collector
 
@@ -33,11 +33,11 @@ Due to append-only modifications, any modified data record becomes outdated, and
 
 ##### Performance
 
-[Main JetBrains' YouTrack instance](http://youtrack.jetbrains.com) contains issues database for more than 10 years. Total number of issues is near one million, physical database size exceeds 80Gb. YouTrack runs on a moderate 8-CPU server with Java heap 20Gb. Xodus provides outstading performance due to quite compact data storing, lock-free reads and lock-free optimistic writes, intelligent lock-free caching. Xodus is highly concurrent database since it has zero contention of read operations even if there are parallel write operations.
+[Main JetBrains' YouTrack instance](http://youtrack.jetbrains.com) contains issues database for more than 10 years. Total number of issues is near one million, physical database size exceeds 80Gb. YouTrack runs on a moderate 8-CPU server with Java heap 20Gb. Xodus provides outstanding performance due to quite compact data storing, lock-free reads and lock-free optimistic writes, intelligent lock-free caching. Xodus is highly concurrent database since it has zero contention of read operations even if there are parallel write operations.
 
 ### Kinds of API
 
-There are three essencially different ways to deal with data, which give three different kinds of API or _API layers_.
+There are three essentially different ways to deal with data, which give three different kinds of API or _API layers_.
 
 #### Environments
 [Environment](https://github.com/JetBrains/xodus/wiki/Environments) is a transactional key-value storage. Any environment consists of arbitrary number of named _stores_. Key-value pairs can be put, got and deleted from stores. A _cursor_ can be opened over a store. Cursors allow to enumerate key-value pairs in any direction, navigate within store by different criteria. Environments API is the lowest-level API of Xodus, it is used by other layers, [Entity Stores]() and [VFS](). 
@@ -54,7 +54,7 @@ Before you start coding, chose API layer most suitable for your application need
 
     final Environment env = Environments.newInstance("/Users/me/.myAppData");
 
-All the Environment data will be phisycally stored in the `/Users/me/.myAppData` directory. Then you are to create a named `store` that will contain your data:
+All the Environment data will be physically stored in the `/Users/me/.myAppData` directory. Then you are to create a named `store` that will contain your data:
 
     final Store store = env.computeInTransaction(new TransactionalComputable<Store>() {
         @Override
@@ -115,7 +115,7 @@ To work with [Entity Stores](), make you project dependent on the `xodus-entity-
         compile 'org.jetbrains.xodus:xodus-entity-store:1.0-SNAPSHOT'
     }
 
-If your project essentially consists of API and implementation parts (projects, midules, etc.) you probably should define different dependecies for them. If you use [Environments](https://github.com/JetBrains/xodus/wiki/Environments) or [Entity Stores](), it is enough to make your API part dependent on the `xodus-openAPI` artifacts only:
+If your project essentially consists of API and implementation parts (projects, modules, etc.) you probably should define different dependencies for them. If you use [Environments](https://github.com/JetBrains/xodus/wiki/Environments) or [Entity Stores](), it is enough to make your API part dependent on the `xodus-openAPI` artifacts only:
 
     dependencies {
         compile 'org.jetbrains.xodus:xodus-openAPI:1.0-SNAPSHOT'

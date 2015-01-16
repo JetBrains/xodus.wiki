@@ -41,39 +41,39 @@ There are three essentially different ways to deal with data, which give three d
 Before you start coding, choose API layer that is most suitable for your project needs. The choice will determine the set of artifacts that your project will depend on. Whichever API you chose, you have to create an instance of `Environment`. Entity Store and VFS both work on top of Environment. 
 
 Consider the simplest sample using the Environments layer. Start by creating an instance of Environment:
-
-    final Environment env = Environments.newInstance("/Users/me/.myAppData");
-
+```java
+final Environment env = Environments.newInstance("/Users/me/.myAppData");
+```
 All Environment data will be physically stored in the directory `/Users/me/.myAppData`. Create a named `store` that will contain your data:
-
-    final Store store = env.computeInTransaction(new TransactionalComputable<Store>() {
-        @Override
-        public Store compute(@NotNull final Transaction txn) {
-            return env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES, txn);
-        }
-    });
-
+```java
+final Store store = env.computeInTransaction(new TransactionalComputable<Store>() {
+    @Override
+    public Store compute(@NotNull final Transaction txn) {
+        return env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES, txn);
+    }
+});
+```
 Here a transactional closure is used as the simplest way to manage transactions and updates within a transaction. Once you get a `Store` object, you can put values by keys in it and get values by keys from it. On the Environment layer, all data is binary and untyped, and it is represented by `ByteIterable` instances. ByteIterable is a kind of byte array or `Iterable<Byte>`. Prepare the data and proceed with a closure to put it into the store:
+```java
+final ByteIterable key = StringBinding.stringToEntry("myKey");
+final ByteIterable value = StringBinding.stringToEntry("myValue");
 
-    final ByteIterable key = StringBinding.stringToEntry("myKey");
-    final ByteIterable value = StringBinding.stringToEntry("myValue");
-
-    env.executeInTransaction(new TransactionalExecutable() {
-        @Override
-        public void execute(@NotNull final Transaction txn) {
-            store.put(txn, key, value);
-        }
-    });
-
+env.executeInTransaction(new TransactionalExecutable() {
+    @Override
+    public void execute(@NotNull final Transaction txn) {
+        store.put(txn, key, value);
+    }
+});
+```
 Note that here we used `TransactionalExecutable` closure instead of `TransactionalComputable` one. Unlike `TransactionalComputable`, `TransactionalExecutable` doesn't allow returning a value. Then you can get value by key:
-
-    env.computeInReadonlyTransaction(new TransactionalComputable<ByteIterable>() {
-        @Override
-        public ByteIterable compute(@NotNull final Transaction txn) {
-            return store.get(txn, key);
-        }
-    });
-
+```java
+env.computeInReadonlyTransaction(new TransactionalComputable<ByteIterable>() {
+    @Override
+    public ByteIterable compute(@NotNull final Transaction txn) {
+        return store.get(txn, key);
+    }
+});
+```
 After you stop using Environment, invoke `env.close()`.
 
 Read more about [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores]() and [Virtual File Systems](). See how to [manage dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies) of your project. 

@@ -1,4 +1,4 @@
-[JMH](http://openjdk.java.net/projects/code-tools/jmh/) is used to build and run benchmarks. [Benchmark results](https://github.com/JetBrains/xodus/blob/master/benchmarksresults.txt) are obtained on a PC running under Windows 7 with Intel(R) Core(TM) i7-3770 3.4 GHz CPU and JRE build 1.7.0_67-b01. To get results in your environment, run in the project root directory:
+[JMH](http://openjdk.java.net/projects/code-tools/jmh/) is used to build and run benchmarks. [Benchmark results](https://github.com/JetBrains/xodus/blob/master/benchmarksresults.txt) are obtained on a PC running under Windows 7 with Intel(R) Core(TM) i7-3770 3.4 GHz CPU and 64-bit JRE build 1.7.0_67-b01 with the following parameters: `-Xms1g -Xmx1g`. Nothing else is configured, tests run with default settings. To get results in your environment, run in the project root directory:
 
     >gradle testBenchmarksJMH
 

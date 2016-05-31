@@ -87,11 +87,11 @@ Stores are rather stateless objects, so they can be used without any limitations
 
 You can use the following methods to write key/value pairs:
 
-- put()
+- **put()**<br>
   Puts key/value pair into the store and returns the result. For stores with key duplicates, it returns `true` if the pair didn't exist in the store. For stores without key duplicates, it returns `true` if the key didn't exist or the new value differs from the existing one.
-- putRight()
-  This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, so search is been done before insertion, so `putRight()` can perform several times faster that `put()`.   
-- add()
+- **putRight()**<br>
+  This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, so search is been done before insertion, so `putRight()` can perform several times faster that `put()`. It can be useful for auto-generated keys.
+- **add()**<br>
   Adds key/value pair to the store if the key doesn't exist. For stores with and without key duplicates, it returns `true` if and only if the key doesn't exists. So it never overwrites value of existing key.
 
 ##### Reading

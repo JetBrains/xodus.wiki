@@ -2,26 +2,21 @@ The Environments layer provides the lowest-level API available. In short, Enviro
 
 #### Data Environments
 
-To open an Environment, you have to create an instance of Environment with the help of the Environments utility class.
+To open an Environment, you have to create an instance of Environment with the help of the [Environments](https://github.com/JetBrains/xodus/blob/master/environment/src/main/java/jetbrains/exodus/env/Environments.java) utility class.
 ```java
-Environment env = Environments.newInstance("/Users/me/.myAppData");
+Environment env = Environments.newInstance("/home/me/.myAppData");
 ```
-This is the simplest way to open Environment. It is the same as:
+This method opens existing database or creates the new one in the directory passed as a parameter. It's impossible to share single database directory amongst different environments. An attempt to do this (from within any process, current or not) will fail.
+
+This method creates environment with default settings. To open Environment with custom settings, use [EnvironmentConfig](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/EnvironmentConfig.java) class. E.g., to open environment with disabled garbage collector:
 ```java
-Environment env = Environments.newInstance(new File("/Users/me/.myAppData"));
+Environment env = Environments.newInstance("/home/me/.myAppData", new EnvironmentConfig().setGcEnabled(false));
 ```
-These methods open existing database or create the new one in the directory passed as a parameter. It's impossible to share single database directory amongst different environments. An attempt to do this (from within any process, current or not) will fail.
-The methods create environments with default _EnvironmentConfig_. EnvironmentConfig aggregates settings which control environment's behaviour. E.g., to open an environment with disabled garbage collector proceed like the following:
+In case you'd like transactions to be bound to Java threads, using the Environments class you can also open a [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java):
 ```java
-EnvironmentConfig config = new EnvironmentConfig();
-config.setGcEnabled(false);
-return Environments.newInstance(dir, config);
+ContextualEnvironment env = Environments.newContextualInstance("/home/me/.myAppData");
 ```
-In case you'd like transactions to be bound to Java threads, using the Environments class you can also open a _ContextualEnvironment_:
-```java
-ContextualEnvironment env = Environments.newContextualInstance("/Users/me/.myAppData");
-```
-Contextual environments differ from ordinary environments only in that they are always aware of transaction started in current thread. There is `getCurrentTransaction()` method for getting instance of transaction created in current thread if any exists. Method `getAndCheckCurrentTransaction()` returns not null instance of current transaction or throws `ExodusException` if there is no one.
+Contextual environment is always aware of transaction started in current thread. There is `getCurrentTransaction()` method for getting instance of transaction created in current thread if any exists. Method `getAndCheckCurrentTransaction()` returns not null instance of current transaction or throws `ExodusException` if there is no one.
 
 After finishing working with the Environment one should close it:
 ```java
@@ -31,7 +26,7 @@ Before closing Environment all transactions created against it should be finishe
 
 #### Transactions
 
-To access data in the database, you need a transaction. Given you have an instance of Environment you can start the new transaction:
+To access data in the database, you need a [transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java). Given you have an instance of Environment you can start the new transaction:
 ```java
 final Transaction txn = environment.beginTransaction();
 ```
@@ -67,6 +62,8 @@ try {
 ```
 Methods `environment.computeInTransaction()` and `environment.computeInReadonlyTransaction()` allow to compute something in a transaction and to return result.
 
+#### ByteIterables & Bindings
+
 #### Stores
 
 To open a store, you need an instance of Environment and a transaction open. Stores can be opened with and without duplicate keys, with and without key prefixing. This is controlled by the `StoreConfig` enum. For store name `"MyStore"` and `txn` as an instance of Transaction:
@@ -80,14 +77,29 @@ store = env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES_WITH_PREFIXING, 
 // opening a store with key duplicates and with prefixing
 store = env.openStore("MyStore", StoreConfig.WITH_DUPLICATES_WITH_PREFIXING, txn);
 ```
-If the "MyName" store doesn't exist it will be created after the transaction is flushed or committed. If it is already known that a store exists it can be opened with the `StoreConfig.USE_EXISTING` configuration. In that case, you don't need to know whther the store has duplicate keys or is it created with key prefixing.
+If the "MyName" store doesn't exist it will be created after the transaction is flushed or committed. If it is known that a store definitely exists it can be opened with the `StoreConfig.USE_EXISTING` configuration. In that case, you don't need to know whether the store can have duplicate keys or was it created with key prefixing.
 
 Stores with and without key prefixing are implemented by different types of search trees. [Patricia trie](http://en.wikipedia.org/wiki/Radix_tree) is the type of search tree for stores with key prefixing, and a kind of [B+tree](http://en.wikipedia.org/wiki/B%2B_tree) - for stores without key prefixing. They differ in performance characteristics: stores with key prefixing has better random key access, whereas stores without key prefixing are preferable for sequential access in order of keys.
 
-Main Store methods are `get()`, `put()`, `add()`, `delete()`,`exists()` and `count()`. `get()` returns a value by key or `null` if the key/value pair doesn't exist in the store. For stores with key duplicates, it returns the lowest value if any exists. `exists()` returns `true` if specified key/value pair exists in the store. `add()` never overwrites existing key/value pair and returns `true` iff the pair was actually added. For stores without key duplicates, it always returns `false` if a value by the key of specified key/value pair already exists. For stores with key duplicates, `put()` does exactly the same as the `add()` method, otherwise it always overwrites a value by key and returns `true`. `count()` returns total number of key/value pairs in the store.
+Stores are rather stateless objects, so they can be used without any limitations in multi-threaded environments. The only exceptions are `Environment.truncateStore()` and `Environment.removeStore()` methods. After truncating, any store should be re-opened, after removing it just cannot be used. Though `Store` has `close()` method, it's deprecated, and it's unnecessary to call it. Opening store for each database operation is also ok, but it will result in some performance overhead.
 
-Stores are rather stateless objects, so they can be used without any limitations in multi-threaded environments. Though `Store` has the `close()` method, it's deprecated, and it's unnecessary to call it. Opening store for each database operation is also ok, but this will create some performance overhead.
+##### Writing 
 
-#### Bindings
+You can use the following methods to write key/value pairs:
+
+- put()
+  Puts key/value pair into the store and returns the result. For stores with key duplicates, it returns `true` if the pair didn't exist in the store. For stores without key duplicates, it returns `true` if the key didn't exist or the new value differs from the existing one.
+- putRight()
+  This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, so search is been done before insertion, so `putRight()` can perform several times faster that `put()`.   
+- add()
+  Adds key/value pair to the store if the key doesn't exist. For stores with and without key duplicates, it returns `true` if and only if the key doesn't exists. So it never overwrites value of existing key.
+
+##### Reading
+
+Getting value by a key can be done using `get()` method. For stores without key duplicates, it returns not-null value or null if the key doesn't exist. For stores with key duplicates, it returns the smallest not-null value associated with the key or null if no one exists. To check if a key/value pair exists in the store, invoke `exists()` method. To get total number of key/value pairs in the store, use `count()` method. For more complex reading access, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors) which have richer API and are better to use.    
+
+##### Deleting
+
+Use `delete()` method to delete a key/value pair by a key. For stores without key duplicates, it deletes single key/value pair and returns `true` if a pair was deleted. For stores with key duplicates, it deletes all pairs with the given key and returns `true` if any was deleted. To implement complex deletion cases, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors).  
 
 #### Cursors

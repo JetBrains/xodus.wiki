@@ -26,7 +26,7 @@ Before closing Environment all transactions created against it should be finishe
 
 #### Transactions
 
-To access data in the database, you need a [transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java). Given you have an instance of Environment you can start the new transaction:
+To access data in the database, you need a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java). Given you have an instance of Environment you can start the new transaction:
 ```java
 final Transaction txn = environment.beginTransaction();
 ```
@@ -60,9 +60,38 @@ try {
     txn.abort();
 }
 ```
-Methods `environment.computeInTransaction()` and `environment.computeInReadonlyTransaction()` allow to compute something in a transaction and to return result.
+Methods `environment.computeInTransaction()` and `environment.computeInReadonlyTransaction()` allow to compute and return result in a transaction.
 
-#### ByteIterables & Bindings
+#### ByteIterables
+
+Any key and value should be a [ByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterable.java). ByteIterable is a mix of iterable and array. It allows to lazily enumerate bytes without boxing. On the other hand, you can get its length using method `getLength()`. Generally, iterating over bytes of `ByteIterable` is performed by means of getting [ByteIterator](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterator.java). `ByteIterable` is Comparable, order of ByteIterables is defined like like [this](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/util/ByteIterableUtil.java#L26):
+```java
+public static int compare(@NotNull final ByteIterable key1, @NotNull final ByteIterable key2) {
+    return compare(key1.getBytesUnsafe(), key1.getLength(), key2.getBytesUnsafe(), key2.getLength());
+}
+
+public static int compare(@NotNull final byte[] key1, final int len1, @NotNull final byte[] key2, final int len2) {
+    final int min = Math.min(len1, len2);
+    
+    for (int i = 0; i < min; i++) {
+        final byte b1 = key1[i];
+        final byte b2 = key2[i];
+        if (b1 != b2) {
+            return (b1 & 0xff) - (b2 & 0xff);
+        }
+    }
+
+    return (len1 - len2);
+}
+```  
+There are several built-in byte iterables:<br>
+- [ArrayByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ArrayByteIterable.java) is useful to create ByteIterable from byte array or a part of byte array.
+- [ByteBufferByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteBufferByteIterable.java) is (similarly to `ArrayByteIterable`) an adapter to `java.nio.ByteBuffer`.
+- [FileByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FileByteIterable.java) can be used to iterate over a region of a file.   
+- [FixedLengthByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FixedLengthByteIterable.java) helps to create new `ByteIterable` as a part of another (source) `ByteIterable`.
+- [CompoundByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/CompoundByteIterable.java) can be used to create a compound byte iterable (made of several sub-iterables).
+
+#### Bindings
 
 #### Stores
 
@@ -81,17 +110,16 @@ If the "MyName" store doesn't exist it will be created after the transaction is 
 
 Stores with and without key prefixing are implemented by different types of search trees. [Patricia trie](http://en.wikipedia.org/wiki/Radix_tree) is the type of search tree for stores with key prefixing, and a kind of [B+tree](http://en.wikipedia.org/wiki/B%2B_tree) - for stores without key prefixing. They differ in performance characteristics: stores with key prefixing has better random key access, whereas stores without key prefixing are preferable for sequential access in order of keys.
 
-Stores are rather stateless objects, so they can be used without any limitations in multi-threaded environments. The only exceptions are `Environment.truncateStore()` and `Environment.removeStore()` methods. After truncating, any store should be re-opened, after removing it just cannot be used. Though `Store` has `close()` method, it's deprecated, and it's unnecessary to call it. Opening store for each database operation is also ok, but it will result in some performance overhead.
+Stores are rather stateless objects, so they can be used without any limitations in multi-threaded environments. The only exceptions are `Environment.truncateStore()` and `Environment.removeStore()` methods. After truncating, any store should be re-opened, after removing it just cannot be used. Opening store for each database operation is also ok, but it will result in some performance overhead. Method `close()` is deprecated, it has no effect. 
 
 ##### Writing 
 
-You can use the following methods to write key/value pairs:
-
-- **put()**<br>
+You can use the following methods to write key/value pairs:<br>
+- [put()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L45)<br>
   Puts key/value pair into the store and returns the result. For stores with key duplicates, it returns `true` if the pair didn't exist in the store. For stores without key duplicates, it returns `true` if the key didn't exist or the new value differs from the existing one.
-- **putRight()**<br>
+- [putRight()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L47)<br>
   This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, so search is been done before insertion, so `putRight()` can perform several times faster that `put()`. It can be useful for auto-generated keys.
-- **add()**<br>
+- [add()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L65)<br>
   Adds key/value pair to the store if the key doesn't exist. For stores with and without key duplicates, it returns `true` if and only if the key doesn't exists. So it never overwrites value of existing key.
 
 ##### Reading
@@ -100,6 +128,6 @@ Getting value by a key can be done using `get()` method. For stores without key 
 
 ##### Deleting
 
-Use `delete()` method to delete a key/value pair by a key. For stores without key duplicates, it deletes single key/value pair and returns `true` if a pair was deleted. For stores with key duplicates, it deletes all pairs with the given key and returns `true` if any was deleted. To implement complex deletion cases, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors).  
+Use [delete()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L74) method to delete a key/value pair by a key. For stores without key duplicates, it deletes single key/value pair and returns `true` if a pair was deleted. For stores with key duplicates, it deletes all pairs with the given key and returns `true` if any was deleted. To implement complex deletion cases, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors).  
 
 #### Cursors

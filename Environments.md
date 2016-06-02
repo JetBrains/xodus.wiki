@@ -1,4 +1,4 @@
-The Environments layer provides the lowest-level API available. In short, Environment is a transactional key-value storage. Data is handled through named _stores_, which actually are sorted maps or multimaps. One can use cursors to iterate over a store, to find nearest key or key/value pair, etc. All operations can only be performed within a transaction. API as well as implementation live in the _jetbrains.exodus.env_ package.
+The Environments layer provides the lowest-level API available. In short, Environment is a transactional key-value storage. Data is handled through named _stores_, which actually are sorted maps or multimaps. You can use cursors to iterate over a store, to find nearest key or key/value pair, etc. All operations can only be performed within a transaction. API as well as implementation live in the _jetbrains.exodus.env_ package.
 
 #### Data Environments
 
@@ -18,7 +18,7 @@ ContextualEnvironment env = Environments.newContextualInstance("/home/me/.myAppD
 ```
 Contextual environment is always aware of transaction started in current thread. There is `getCurrentTransaction()` method for getting instance of transaction created in current thread if any exists. Method `getAndCheckCurrentTransaction()` returns not null instance of current transaction or throws `ExodusException` if there is no one.
 
-After finishing working with the Environment one should close it:
+After finishing working with the Environment you should close it:
 ```java
 env.close();
 ```
@@ -85,13 +85,33 @@ public static int compare(@NotNull final byte[] key1, final int len1, @NotNull f
 }
 ```  
 There are several built-in byte iterables:<br>
-- [ArrayByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ArrayByteIterable.java) is useful to create ByteIterable from byte array or a part of byte array.
+- [ArrayByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ArrayByteIterable.java) is useful to create ByteIterable from a byte array or its part.
 - [ByteBufferByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteBufferByteIterable.java) is (similarly to `ArrayByteIterable`) an adapter to `java.nio.ByteBuffer`.
 - [FileByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FileByteIterable.java) can be used to iterate over a region of a file.   
 - [FixedLengthByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FixedLengthByteIterable.java) helps to create new `ByteIterable` as a part of another (source) `ByteIterable`.
 - [CompoundByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/CompoundByteIterable.java) can be used to create a compound byte iterable (made of several sub-iterables).
 
 #### Bindings
+
+Bindings are used to represent comparable Java objects as ByteIterable. There are several inheritors of the [ComparableBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableBinding.java) class, they allow to serialize a value of any Java primitive type or `java.lang.String` to `ByteIterable`, as well as to deserialize `ByteIterable` to a value. Bindings save order of values, i.e. the greater is value the greater is its `ByteIterable` entry. All inheritors of the [ComparableBinding] class contain two static methods: one for getting `ByteIterable` entry from a value, and another for getting value from an entry. E.g., [ByteBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ByteBinding.java) contains the following methods:
+```java
+public static byte entryToByte(@NotNull final ByteIterable entry);
+
+public static ArrayByteIterable byteToEntry(final byte object);
+```
+[StringBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/StringBinding.java) serializes `java.lang.String` objects to UTF-8 zero-terminated entries.
+ 
+[IntegerBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/IntegerBinding.java) and [LongBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/LongBinding.java) serialize values to entries of length 4 and 8 correspondingly. In addition, these classes have a pair of methods for serialization/deserialization of non-negative values to/from compressed entries:
+```java
+public static ArrayByteIterable intToCompressedEntry(final int object);
+
+public static int compressedEntryToInt(@NotNull final ByteIterable entry);
+
+public static ArrayByteIterable longToCompressedEntry(final long object);
+
+public static long compressedEntryToLong(@NotNull final ByteIterable bi);
+```
+The less is a value the shorter is its compressed entry. In some cases, compressed entries allow to significantly decrease database size. Serialization of non-negative integers and longs to compressed entries also saves values' order.   
 
 #### Stores
 
@@ -118,7 +138,7 @@ You can use the following methods to write key/value pairs:<br>
 - [put()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L45)<br>
   Puts key/value pair into the store and returns the result. For stores with key duplicates, it returns `true` if the pair didn't exist in the store. For stores without key duplicates, it returns `true` if the key didn't exist or the new value differs from the existing one.
 - [putRight()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L47)<br>
-  This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, so search is been done before insertion, so `putRight()` can perform several times faster that `put()`. It can be useful for auto-generated keys.
+  This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, no search is been done before insertion, so `putRight()` can perform several times faster that `put()`. It can be useful for auto-generated keys.
 - [add()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L65)<br>
   Adds key/value pair to the store if the key doesn't exist. For stores with and without key duplicates, it returns `true` if and only if the key doesn't exists. So it never overwrites value of existing key.
 

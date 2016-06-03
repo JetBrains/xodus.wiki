@@ -151,3 +151,75 @@ Getting value by a key can be done using `get()` method. For stores without key 
 Use [delete()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L74) method to delete a key/value pair by a key. For stores without key duplicates, it deletes single key/value pair and returns `true` if a pair was deleted. For stores with key duplicates, it deletes all pairs with the given key and returns `true` if any was deleted. To implement complex deletion cases, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors).  
 
 #### Cursors
+
+[Cursors](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java) allow to access key/value pairs in both successive and random order. Cursor can be opened for a `Store` in a transaction. Finally, any cursor should always be closed. Cursor interface is `AutoCloseable`, so it's easy to use cursors with the try-with-resources statement.
+
+##### Traversing key/value pairs
+
+```java
+try (Cursor cursor = store.openCursor(txn)) {
+    while (cursor.getNext()) {
+        cursor.getKey();   // current key
+        cursor.getValue(); // current value
+    }
+}
+```
+This code sample demonstrates traversing all key/value pairs of given store in ascending order. Initially, `getNext()` method sets cursor to hold the first (leftmost) pair, subsequent calls to `getNext()` move cursor to the right. Use `getKey()` and `getValue()` methods to get data of the currently held by cursor pair. To traverse all the pairs in descending order, just replace the `getNext()` method with the `getPrev()` one:
+```java
+try (Cursor cursor = store.openCursor(txn)) {
+    while (cursor.getPrev()) {
+        // ...
+    }
+}
+```
+In these samples, all the keys are different if the store has no key duplicates. For stores with key duplicates, it is also possible to traverse all different keys:
+```java
+try (Cursor cursor = store.openCursor(txn)) {
+    while (cursor.getNextNoDup()) {
+        cursor.count(); // count() returns the number of key/value pairs with current key.
+    }
+}
+```
+Method `getNextNoDup()` moves cursor to the next key/value pair with different key. Method `count()` returns the number of key/value pairs with current key. For stores without key duplicates, it always returns 1.
+
+##### Navigating to keys and values
+
+For stores with key duplicates, you can search for a given key and traverse all key/value pairs with the same key:
+```java
+try (Cursor cursor = store.openCursor(txn)) {
+    final ByteIterable v = cursor.getSearchKey(key);
+    if (v != null) {
+        // there is a value for specified key, the variable v contains the leftmost value
+        while (cursor.getNextDup()) {
+            // this loop traverses all pairs with the same key, values differ on each iteration
+        }
+    }    
+}
+```
+For stores with key duplicates, you can search for a given key and value:
+```java
+try (Cursor cursor = store.openCursor(txn)) {
+    if (cursor.getSearchBoth(key, value)) {
+        // cursor moved to specified pair
+    }    
+}
+```
+
+##### Deleting key/value pair
+
+For stores with key duplicates, you can't delete given key/value pair using `Store` methods. Cursor allows to navigate to specified key/value pair and delete it: 
+```java
+try (Cursor cursor = store.openCursor(txn)) {
+    if (cursor.getSearchBoth(key, value)) {
+        cursor.deleteCurrent();
+    }    
+}
+```
+
+##### Range search
+
+Cursors allow to navigate to the nearest key or key/value pair which is equal to or greater than specified one. For that, use the following methods:
+- [getSearchKeyRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L71)<br>
+  Moves the cursor to the first pair in the store whose key is equal to or greater than the specified key. It returns not-null value if it succeeds or null if nothing is found.  
+- [getSearchBothRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L76)<br>
+  Moves the cursor to the first pair in the store whose key matches the specified key and whose value is equal to or greater than the specified value. If the store supports key duplicates, then on matching the key, the cursor is moved to the duplicate pair with the smallest value that is equal to or greater than the specified value. Like the `getSearchKeyRange()` method, it returns not-null value if it succeeds or null if nothing is found.

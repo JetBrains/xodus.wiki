@@ -35,7 +35,7 @@ Due to append-only modifications, any modified data record becomes outdated and 
 There are three essentially different ways to deal with data, which give three different kinds of API or _API layers_:
 
 1. [Environment](https://github.com/JetBrains/xodus/wiki/Environments) is a transactional key-value storage. 
-2. [Entity Store]() describes a data model as a set of typed _entities_ with named _properties_ (attributes) and named entity _links_ (relations).
+2. [Entity Store](https://github.com/JetBrains/xodus/wiki/Entity-Stores) describes a data model as a set of typed _entities_ with named _properties_ (attributes) and named entity _links_ (relations).
 3. [Virtual File System]() (VFS) transactionally deals with files and streams.
 
 Before you start coding, choose API layer that is most suitable for your project needs. The choice will determine the set of artifacts that your project will depend on. Whichever API you chose, you have to create an instance of `Environment`. Entity Store and VFS both work on top of Environment. 
@@ -76,4 +76,4 @@ env.computeInReadonlyTransaction(new TransactionalComputable<ByteIterable>() {
 ```
 After you stop using Environment, invoke `env.close()`.
 
-Read more about [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores]() and [Virtual File Systems](). See how to [manage dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies) of your project. 
+Read more about [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores) and [Virtual File Systems](). See how to [manage dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies) of your project. 

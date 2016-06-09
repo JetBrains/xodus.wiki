@@ -1,4 +1,4 @@
-The Entity Stores layer is designed to access data as [entities](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Entity.java) with attributes and links. You should have a [transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) to create, modify, read and query data. Transactions are quite similar to [those](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) on the Environments layer, though the Entity Store API is much richer in terms of quering data. API as well as implementation live in the _jetbrains.exodus.entitystore_ package.
+The Entity Store layer is designed to access data as [entities](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Entity.java) with attributes and links. You should have a [transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) to create, modify, read and query data. Transactions are quite similar to [those](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) on the Environments layer, though the Entity Store API is much richer in terms of quering data. API as well as implementation live in the _jetbrains.exodus.entitystore_ package.
 
 [PersistentEntityStore](https://github.com/JetBrains/xodus/wiki/Entity-Stores#persistententitystore)
 <br>[Transactions](https://github.com/JetBrains/xodus/wiki/Entity-Stores#transactions)
@@ -9,6 +9,7 @@ The Entity Stores layer is designed to access data as [entities](https://github.
 <br>[Search Queries](https://github.com/JetBrains/xodus/wiki/Entity-Stores#search-queries)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Iterating over All Entities of Specified Type](https://github.com/JetBrains/xodus/wiki/Entity-Stores#iterating-over-all-entities-of-specified-type)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[EntityIterable](https://github.com/JetBrains/xodus/wiki/Entity-Stores#entityiterable)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[EntityIterator](https://github.com/JetBrains/xodus/wiki/Entity-Stores#entityiterator)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Searching by Property Value](https://github.com/JetBrains/xodus/wiki/Entity-Stores#searching-by-property-value)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Searching in Range of Property Values](https://github.com/JetBrains/xodus/wiki/Entity-Stores#searching-in-range-of-property-values)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Traversing Links](https://github.com/JetBrains/xodus/wiki/Entity-Stores#traversing-links)
@@ -17,6 +18,7 @@ The Entity Stores layer is designed to access data as [entities](https://github.
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Searching for Entities Having Property, Link, Blob](https://github.com/JetBrains/xodus/wiki/Entity-Stores#searching-for-entities-having-property-link=blob)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Sorting](https://github.com/JetBrains/xodus/wiki/Entity-Stores#sorting)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Other Goodies](https://github.com/JetBrains/xodus/wiki/Entity-Stores#other-goodies)
+<br>[Sequences](https://github.com/JetBrains/xodus/wiki/Entity-Stores#sequences)
 
 ###PersistentEntityStore
 
@@ -184,6 +186,22 @@ In addition to `size()` and `count()` which always return actual value (if not `
 
 Use method `isEmpty()` to check if an `EntityIterable` is empty. In most cases, it is faster than getting `size()`, and it is quite immediate if the EntityIterable's result cached.
 
+#####EntityIterator
+
+[EntityIterator](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityIterator.java) is an iterator of `EntityIterable`. It is an `Iterator<Entity>`, but it also allows to enumerate entity ids instead of entities using method `nextId()`. Getting only ids provides better iteration performance.
+
+`EntityIterator` contains `dispose()` method releasing in all resources which the iterator possibly consumes. Method `shouldBeDisposed()` definitely says if it does. Method `dispose()` can be called implicitly in two cases: if iteration finishes and `hasNext()` returns `false` and if the transaction finishes or moves to the latest snapshot (any of `commit()`, `abort()`, `flush()` or `revert()` is called). Sometimes it makes sense to call `dispose()` manually. E.g., checking if `EntityIterable` is empty can look like this:
+```java
+boolean isEmptyIterable(final EntityIterable iterable) {
+    final EntityIterator it = iterable.iterator();
+    final boolean result = !it.hasNext();
+    if (!result && it.shouldBeDisposed()) {
+        it.dispose();
+    }
+    return result;
+}
+```
+
 #####Finding Entities by Property Value
 
 To login user with provided credentials (`loginName` and `password`), at first you must find all users with specified `loginName`:
@@ -317,3 +335,7 @@ final EntityIterable sortedUsers = txn.sort("User", "login", txn.sort("User", "f
 You can implement your custom sorting algorithms. `EntityIterable.reverse()` can be used for this. Wrap your sort results `EntityIterable` with `EntityIterable.asSortResult()`. This will allow sorting engine to recognize sort result and to use stable sorting algorithm. If source is not a sort result the engine uses non-stable sorting algorithm which is faster in general.  
 
 #####Other Goodies
+
+###Sequences
+
+[Sequences](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Sequence.java) allow to get unique successive non-negative long ids. Sequences are named, you can request a sequence by name using method `StoreTransaction.getSequence()`. Sequences are persistent, _any_ flushed or committed transaction saves all dirty (mutated) sequences which were requested by transactions created against current EntityStore.

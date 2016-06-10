@@ -1,4 +1,4 @@
-The Environments layer provides the lowest-level API available. In short, Environment is a transactional key-value storage. Data is handled through named _stores_, which actually are sorted maps or multimaps. You can use cursors to iterate over a store, to find nearest key or key/value pair, etc. All operations can only be performed within a transaction. API as well as implementation live in the _jetbrains.exodus.env_ package.
+The Environments layer provides the lowest-level API available. In short, [Environment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Environment.java) is a transactional key-value storage. Data is accessed using _stores_. [Store](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java) is a named collection of key/value pairs. If a `Store` is opened to be able to contain duplicate keys then it is map, otherwise it is a multi-map. Also `Store` can be thought as a table with two columns, one for keys and another for values. Both keys and values are managed using instances of [ByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterable.java). You can use [cursors](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java) to iterate over a `Store`, to find nearest key or key/value pair, etc. All operations can only be performed within a transaction. API as well as implementation live in the _jetbrains.exodus.env_ package.
 
 [Data Environments](https://github.com/JetBrains/xodus/wiki/Environments#data-environments)
 <br>[Transactions](https://github.com/JetBrains/xodus/wiki/Environments#transactions)
@@ -103,7 +103,7 @@ There are several built-in byte iterables:<br>
 - [ByteBufferByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteBufferByteIterable.java) is (similarly to `ArrayByteIterable`) an adapter to `java.nio.ByteBuffer`.
 - [FileByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FileByteIterable.java) can be used to iterate over a region of a file.   
 - [FixedLengthByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FixedLengthByteIterable.java) helps to create new `ByteIterable` as a part of another (source) `ByteIterable`.
-- [CompoundByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/CompoundByteIterable.java) can be used to create a compound byte iterable (made of several sub-iterables).
+- [CompoundByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/CompoundByteIterable.java) can be used to create a compound byte iterable composed of several sub-iterables.
 
 ### Bindings
 

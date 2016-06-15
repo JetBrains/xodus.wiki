@@ -8,6 +8,7 @@ The Environments layer provides the lowest-level API available. In short, [Envir
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Writing](https://github.com/JetBrains/xodus/wiki/Environments#writing)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Reading](https://github.com/JetBrains/xodus/wiki/Environments#reading)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Deleting](https://github.com/JetBrains/xodus/wiki/Environments#deleting)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[ContextualStore](https://github.com/JetBrains/xodus/wiki/Environments#contextualstore)
 <br>[Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Traversing key/value Pairs](https://github.com/JetBrains/xodus/wiki/Environments#traversing-keyvalue-pairs)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Navigating to Keys and Values](https://github.com/JetBrains/xodus/wiki/Environments#navigating-to-keys-and-values)
@@ -152,7 +153,7 @@ You can use the following methods to write key/value pairs:<br>
 - [put()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L45)<br>
   Puts key/value pair into the store and returns the result. For stores with key duplicates, it returns `true` if the pair didn't exist in the store. For stores without key duplicates, it returns `true` if the key didn't exist or the new value differs from the existing one.
 - [putRight()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L47)<br>
-  This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, no search is been done before insertion, so `putRight()` can perform several times faster that `put()`. It can be useful for auto-generated keys.
+  This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, no search is been done before insertion, so `putRight()` can perform several times faster than `put()`. It can be useful for auto-generated keys.
 - [add()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L65)<br>
   Adds key/value pair to the store if the key doesn't exist. For stores with and without key duplicates, it returns `true` if and only if the key doesn't exists. So it never overwrites value of existing key.
 
@@ -163,6 +164,17 @@ Getting value by a key can be done using `get()` method. For stores without key 
 ##### Deleting
 
 Use [delete()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L74) method to delete a key/value pair by a key. For stores without key duplicates, it deletes single key/value pair and returns `true` if a pair was deleted. For stores with key duplicates, it deletes all pairs with the given key and returns `true` if any was deleted. To implement complex deletion cases, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors).  
+
+#####ContextualStore
+
+ContextualStore is a `Store` created by `ContextualEnvironment`. Just like `ContextualEnvironment`, it is aware of [transaction]() started in current thread. `ContextualStore` overloads all `Store`'s methods with the ones that don't accept transaction instance.
+```java
+final ContextualEnvironment env = Environments.newContextualInstance("/home/me/.myAppData");
+final ContextualStore store = env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES);
+final ByteIterable value = store.get(stringToEntry("myKey"));
+env.close();
+```
+In this snippet, method `get()` doesn't accept transaction, instead it calls `ContextualEnvironment.getAndCheckCurrentTransaction()` to get a transaction instance associated with current thread.
 
 ### Cursors
 

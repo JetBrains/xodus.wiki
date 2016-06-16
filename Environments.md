@@ -147,7 +147,7 @@ If the "MyName" store doesn't exist it will be created after the transaction is 
 
 Stores with and without key prefixing are implemented by different types of search trees. [Patricia trie](http://en.wikipedia.org/wiki/Radix_tree) is the type of search tree for stores with key prefixing, and a kind of [B+tree](http://en.wikipedia.org/wiki/B%2B_tree) - for stores without key prefixing. They differ in performance characteristics: stores with key prefixing has better random key access, whereas stores without key prefixing are preferable for sequential access in order of keys.
 
-Stores are rather stateless objects, so they can be used without any limitations in multi-threaded environments. The only exceptions are `Environment.truncateStore()` and `Environment.removeStore()` methods. After truncating, any store should be re-opened, after removing it just cannot be used. Opening store for each database operation is also ok, but it will result in some performance overhead. Method `close()` is deprecated, it has no effect. 
+Stores are rather stateless objects, so they can be shared in multi-threaded environments. The only exceptions are `Environment.truncateStore()`, `Environment.removeStore()`and `Environment.clear()` methods. After truncating, any store should be re-opened, after removing it just cannot be used. Clearing of environment makes it empty, all the data will be lost. You can open store for each database operation, but it will result in some performance overhead. Method `Store.close()` is deprecated, it has no effect. 
 
 ##### Writing 
 

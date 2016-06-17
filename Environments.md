@@ -43,7 +43,12 @@ Before closing Environment all transactions created against it should be finishe
 
 ### Transactions
 
-To access data in the database, you need a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java). Given you have an instance of Environment you can start the new transaction:
+[Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) is required for any access to data in database. Any transaction holds a database snapshot (version of the database), thus providing [snapshot isolation](https://en.wikipedia.org/wiki/Snapshot_isolation).
+
+Transactions can be read-only or not, exclusive or not. Read-only transactions are used to only read data. Exclusive transactions are used to have successive access to database. If you have an exclusive transaction, no other transaction (except read-only) can be started against the same [Environment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Environment.java) unless you
+finish (commit or abort) your exclusive one.
+
+Given you have an instance of `Environment` you can start the new transaction:
 ```java
 final Transaction txn = environment.beginTransaction();
 ```
@@ -53,6 +58,10 @@ final Transaction txn = environment.beginReadonlyTransaction();
 ```
 Attempt to modify data in read-only transaction will fail with `ReadonlyTransactionException`.
 
+Starting exclusive transaction:
+```java
+final Transaction txn = environment.beginExclusiveTransaction();
+```
 Any transaction should be finished, i.e. aborted or committed. Transaction can also be flushed or reverted. Methods `commit()` and `flush()` return `true` if they succeed. If any of them returns `false` the database version mismatch has happened. In that case, there are two possibilities: to abort the transaction and finish and to revert it and continue. Reverting transaction will move it to the latest (newest) database snapshot, and database operations can be repeated against it. Thus, we get a kind of optimistic spinning:
 ```java
 final Transaction txn = beginTransaction();
@@ -68,7 +77,7 @@ try {
     txn.abort();
 }
 ```
-This cycle is exactly the body of `environment.executeInTransaction()` method. Method `environment.executeInReadonlyTransaction()` has no spinning since it can't result in database version mismatch:
+This cycle is exactly the body of `Environment.executeInTransaction()` method. Method `Environment.executeInReadonlyTransaction()` has no spinning since it can't result in database version mismatch:
 ```java
 final Transaction txn = beginReadonlyTransaction();
 try {
@@ -77,7 +86,9 @@ try {
     txn.abort();
 }
 ```
-Methods `environment.computeInTransaction()` and `environment.computeInReadonlyTransaction()` allow to compute and return result in a transaction.
+Methods `Environment.computeInTransaction()` and `Environment.computeInReadonlyTransaction()` allow to compute and return result in a transaction.
+
+For executing `TransactionalExecutable` or computing `TransactionalComputable` in an exlusive transaction, use methods `Environment.executeInExclusiveTransaction()` and `Environment.computeInExclusiveTransaction()`.
 
 ### ByteIterables
 

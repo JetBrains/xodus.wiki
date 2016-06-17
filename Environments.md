@@ -45,6 +45,8 @@ Before closing Environment all transactions created against it should be finishe
 
 [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) is required for any access to data in database. Any transaction holds a database snapshot (version of the database), thus providing [snapshot isolation](https://en.wikipedia.org/wiki/Snapshot_isolation).
 
+All changes made in a transaction are atomic and consistent if they are successfully flushed or committed. Along with snapshot isolation and configurable durability, transaction are fully [ACID-compliant](https://en.wikipedia.org/wiki/ACID). By default, transaction durability is turned off since it significantly slows down `Transaction.flush()` and `Transaction.commit()`. To turn it on, pass `true` to `EnvironmentConfig.setLogDurableWrite()`.
+
 Transactions can be read-only or not, exclusive or not. Read-only transactions are used to only read data. Exclusive transactions are used to have successive access to database. If you have an exclusive transaction, no other transaction (except read-only) can be started against the same [Environment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Environment.java) unless you
 finish (commit or abort) your exclusive one.
 

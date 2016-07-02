@@ -17,7 +17,7 @@ In short, [Environment](https://github.com/JetBrains/xodus/blob/master/openAPI/s
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Deleting key/value Pair](https://github.com/JetBrains/xodus/wiki/Environments#deleting-keyvalue-pair)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Range Search](https://github.com/JetBrains/xodus/wiki/Environments#range-search)
 
-### Data Environments
+## Data Environments
 
 To open an Environment, you have to create an instance of Environment with the help of the [Environments](https://github.com/JetBrains/xodus/blob/master/environment/src/main/java/jetbrains/exodus/env/Environments.java) utility class.
 ```java
@@ -41,7 +41,7 @@ env.close();
 ```
 Before closing Environment all transactions created against it should be finished (committed or aborted). By default, it will fail if this requirement is not met.
 
-### Transactions
+## Transactions
 
 [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) is required for any access to data in database. Any transaction holds a database snapshot (version of the database), thus providing [snapshot isolation](https://en.wikipedia.org/wiki/Snapshot_isolation).
 
@@ -92,7 +92,7 @@ Methods `Environment.computeInTransaction()` and `Environment.computeInReadonlyT
 
 For executing `TransactionalExecutable` or computing `TransactionalComputable` in an exlusive transaction, use methods `Environment.executeInExclusiveTransaction()` and `Environment.computeInExclusiveTransaction()`.
 
-### ByteIterables
+## ByteIterables
 
 Any key and value should be a [ByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterable.java). ByteIterable is a mix of iterable and array. It allows to lazily enumerate bytes without boxing. On the other hand, you can get its length using method `getLength()`. Generally, iterating over bytes of `ByteIterable` is performed by means of getting [ByteIterator](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterator.java). `ByteIterable` is Comparable, order of ByteIterables is defined like like [this](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/util/ByteIterableUtil.java#L26):
 ```java
@@ -121,7 +121,7 @@ There are several built-in byte iterables:<br>
 - [FixedLengthByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FixedLengthByteIterable.java) helps to create new `ByteIterable` as a part of another (source) `ByteIterable`.
 - [CompoundByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/CompoundByteIterable.java) can be used to create a compound byte iterable composed of several sub-iterables.
 
-### Bindings
+## Bindings
 
 Bindings are used to represent comparable Java objects as ByteIterable. There are several inheritors of the [ComparableBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableBinding.java) class, they allow to serialize a value of any Java primitive type or `java.lang.String` to `ByteIterable`, as well as to deserialize `ByteIterable` to a value. Bindings save order of values, i.e. the greater is value the greater is its `ByteIterable` entry. All inheritors of the [ComparableBinding] class contain two static methods: one for getting `ByteIterable` entry from a value, and another for getting value from an entry. E.g., [ByteBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ByteBinding.java) contains the following methods:
 ```java
@@ -143,7 +143,7 @@ public static long compressedEntryToLong(@NotNull final ByteIterable bi);
 ```
 The less is a value the shorter is its compressed entry. In some cases, compressed entries allow to significantly decrease database size. Serialization of non-negative integers and longs to compressed entries also saves values' order.   
 
-### Stores
+## Stores
 
 To open a store, you need an instance of Environment and a transaction open. Stores can be opened with and without duplicate keys, with and without key prefixing. This is controlled by the `StoreConfig` enum. For store name `"MyStore"` and `txn` as an instance of Transaction:
 ```java
@@ -162,23 +162,23 @@ Stores with and without key prefixing are implemented by different types of sear
 
 Stores are rather stateless objects, so they can be shared in multi-threaded environments. The only exceptions are `Environment.truncateStore()`, `Environment.removeStore()`and `Environment.clear()` methods. After truncating, any store should be re-opened, after removing it just cannot be used. Clearing of environment makes it empty, all the data will be lost. You can open store for each database operation, but it will result in some performance overhead. Method `Store.close()` is deprecated, it has no effect. 
 
-##### Writing 
+#### Writing 
 
 You can use the following methods to write key/value pairs:<br>
-- [put()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L45)<br>
+- [put()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L94)<br>
   Puts key/value pair into the store and returns the result. For stores with key duplicates, it returns `true` if the pair didn't exist in the store. For stores without key duplicates, it returns `true` if the key didn't exist or the new value differs from the existing one.
-- [putRight()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L47)<br>
+- [putRight()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L106)<br>
   This method is very similar to the `put()` method. It can be used if it is a priori known that the key is definitely greater than any other key in the store. In that case, no search is been done before insertion, so `putRight()` can perform several times faster than `put()`. It can be useful for auto-generated keys.
-- [add()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L65)<br>
+- [add()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L122)<br>
   Adds key/value pair to the store if the key doesn't exist. For stores with and without key duplicates, it returns `true` if and only if the key doesn't exists. So it never overwrites value of existing key.
 
-##### Reading
+#### Reading
 
 Getting value by a key can be done using `get()` method. For stores without key duplicates, it returns not-null value or null if the key doesn't exist. For stores with key duplicates, it returns the smallest not-null value associated with the key or null if no one exists. To check if a key/value pair exists in the store, invoke `exists()` method. To get total number of key/value pairs in the store, use `count()` method. For more complex reading access, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors) which have richer API and are better to use.    
 
-##### Deleting
+#### Deleting
 
-Use [delete()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L74) method to delete a key/value pair by a key. For stores without key duplicates, it deletes single key/value pair and returns `true` if a pair was deleted. For stores with key duplicates, it deletes all pairs with the given key and returns `true` if any was deleted. To implement complex deletion cases, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors).  
+Use [delete()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L133) method to delete a key/value pair by a key. For stores without key duplicates, it deletes single key/value pair and returns `true` if a pair was deleted. For stores with key duplicates, it deletes all pairs with the given key and returns `true` if any was deleted. To implement complex deletion cases, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors).  
 
 #####ContextualStore
 
@@ -191,11 +191,11 @@ env.close();
 ```
 In this snippet, method `get()` doesn't accept transaction, instead it calls `ContextualEnvironment.getAndCheckCurrentTransaction()` to get a transaction instance associated with current thread.
 
-### Cursors
+## Cursors
 
 [Cursors](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java) allow to access key/value pairs in both successive and random order. Cursor can be opened for a `Store` in a transaction. Finally, any cursor should always be closed. Cursor interface is `AutoCloseable`, so it's easy to use cursors with the try-with-resources statement.
 
-##### Traversing key/value Pairs
+#### Traversing key/value Pairs
 
 ```java
 try (Cursor cursor = store.openCursor(txn)) {
@@ -223,7 +223,7 @@ try (Cursor cursor = store.openCursor(txn)) {
 ```
 Method `getNextNoDup()` moves cursor to the next key/value pair with different key. Method `count()` returns the number of key/value pairs with current key. For stores without key duplicates, it always returns 1.
 
-##### Navigating to Keys and Values
+#### Navigating to Keys and Values
 
 For stores with key duplicates, you can search for a given key and traverse all key/value pairs with the same key:
 ```java
@@ -246,7 +246,7 @@ try (Cursor cursor = store.openCursor(txn)) {
 }
 ```
 
-##### Deleting key/value Pair
+#### Deleting key/value Pair
 
 For stores with key duplicates, you can't delete given key/value pair using `Store` methods. Cursor allows to navigate to specified key/value pair and delete it: 
 ```java
@@ -257,10 +257,10 @@ try (Cursor cursor = store.openCursor(txn)) {
 }
 ```
 
-##### Range Search
+#### Range Search
 
 Cursors allow to navigate to the nearest key or key/value pair which is equal to or greater than specified one. For that, use the following methods:
-- [getSearchKeyRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L71)<br>
+- [getSearchKeyRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L189)<br>
   Moves the cursor to the first pair in the store whose key is equal to or greater than the specified key. It returns not-null value if it succeeds or null if nothing is found.  
-- [getSearchBothRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L76)<br>
+- [getSearchBothRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L220)<br>
   Moves the cursor to the first pair in the store whose key matches the specified key and whose value is equal to or greater than the specified value. If the store supports key duplicates, then on matching the key, the cursor is moved to the duplicate pair with the smallest value that is equal to or greater than the specified value. Like the `getSearchKeyRange()` method, it returns not-null value if it succeeds or null if nothing is found.

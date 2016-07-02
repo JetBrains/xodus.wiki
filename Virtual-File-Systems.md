@@ -1,0 +1,68 @@
+## VirtualFileSystem
+
+[VirtualFileSystem](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java) allows to deal with data in terms of [files](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/File.java), input and output streams. `VirtualFileSystem` works over an [Environment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Environment.java) instance:
+```java
+final Environment env = Environments.newInstance("/home/me/.myAppData");
+final VirtualFileSystem vfs = new VirtualFileSystem(env);
+```
+
+Any `VirtualFileSystem`'s operation requires a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) instance. An application working with `VirtualFileSystem` should [shutdown()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L590) it before closing underlying `Environment`:
+```java
+vfs.shutdown();
+env.close();
+```
+
+##Files
+
+Hereinafter we assume that all operations are performed inside a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) named `txn`. Create a [file](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/File.java):
+```java
+final File file = vfs.createFile(txn, "myFile");
+```
+"myFile" is a _path_ of the file. This method throws `FileExistsException` on attempt to create a file with the path of any other existing file. Path is an abstract string, it can be used to codify a hierarchy, though `VirtualFileSystem` doesn't contain methods to enumerate files by a path prefix. 
+
+The file won't appear in the file system until the transaction is flushed or committed. You can also create file by the `openFile()` method:
+```java
+final File file = vfs.openFile(txn, "myFile", true);
+```
+Boolean parameter `true` allows to create the file if it doen't exist in the file system.
+
+You can create file with unique auto-generated path and specified path prefix using [createUniqueFile()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L237).
+
+In addition to path, any `File` gets unique auto-generated [file descriptor](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/File.java#L84). It can be used further on a par with the path to identify the file.
+
+##Streams
+
+To access file contents, `VirtualFileSystem` allows to create `InputStream` and `OutputStream`associated with the file.
+```java
+// read the file from the beginning
+final InputStream input = vfs.readFile(txn, file);
+// read the file from specified position
+final long position = 31415926;
+final InputStream input = vfs.readFile(txn, file, position);
+// write the file from the beginning
+final OutputStream output = vfs.writeFile(txn, file);
+// write the file from specified position
+final OutputStream output = vfs.writeFile(txn, file, position);
+// write the file from the end of the file (append file)
+final OutputStream output = vfs.appendFile(txn, file);
+```
+
+##Lucene Directory
+
+[ExodusDirectory](https://github.com/JetBrains/xodus/blob/master/lucene-directory/src/main/java/jetbrains/exodus/lucene/ExodusDirectory.java) is a good sample of using `VirtualFileSystem`. It implements `org.apache.lucene.store.Directory` and allows to store in a Xodus database contents of full-text index created by [Apache Lucene](http://lucene.apache.org). See the [tests](https://github.com/JetBrains/xodus/tree/master/lucene-directory/src/test/java/jetbrains/exodus/lucene) to find out how `ExodusDirectory` can be used.
+
+To use `ExodusDirectory` in your application, define dependency on the `xodus-lucene-directory` artifacts:
+```xml
+<!-- in Maven project -->
+<dependency>
+    <groupId>org.jetbrains.xodus</groupId>
+    <artifactId>xodus-lucene-directory</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+```groovy
+// in Gradle project
+dependencies {
+    compile 'org.jetbrains.xodus:xodus-lucene-directory:1.0.0'
+}
+```

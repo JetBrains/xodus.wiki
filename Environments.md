@@ -180,7 +180,7 @@ Getting value by a key can be done using `get()` method. For stores without key 
 
 Use [delete()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Store.java#L133) method to delete a key/value pair by a key. For stores without key duplicates, it deletes single key/value pair and returns `true` if a pair was deleted. For stores with key duplicates, it deletes all pairs with the given key and returns `true` if any was deleted. To implement complex deletion cases, use [Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors).  
 
-#####ContextualStore
+#### ContextualStore
 
 ContextualStore is a `Store` created by `ContextualEnvironment`. Just like `ContextualEnvironment`, it is aware of [transaction]() started in current thread. `ContextualStore` overloads all `Store`'s methods with the ones that don't accept transaction instance.
 ```java

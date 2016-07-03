@@ -1,6 +1,6 @@
 [JMH](http://openjdk.java.net/projects/code-tools/jmh/) is used to build and run benchmarks. [Benchmark results](https://github.com/JetBrains/xodus/blob/master/benchmarksresults.txt) are obtained on a PC running under Windows 7 with Intel(R) Core(TM) i7-3770 3.4 GHz CPU and 64-bit JRE build 1.8.0_77-b03 with the following parameters: `-Xms1g -Xmx1g`. Nothing else is configured, tests run with default settings. To get results in your environment, run in the project root directory:
 
-    >gradlew testBenchmarksJMH
+    ./gradlew testBenchmarksJMH
 
 #### Tokyo Cabinet Benchmark
 
@@ -17,14 +17,6 @@ Currently benchmark results are available for [Xodus stores](https://github.com/
 # Run complete. Total time: 02:13:06
 
 Benchmark                                                             Mode  Cnt   Score   Error   Units
-dataStructures.JMHConcurrentObjectCacheBenchmark.cacheTryKey         thrpt   30  51.136 - 0.102  ops/us
-dataStructures.JMHConcurrentObjectCacheBenchmark.cacheTryMissingKey  thrpt   30  52.889 - 0.794  ops/us
-dataStructures.JMHHashMapBenchmark.hashMapGet                        thrpt   30  65.503 - 0.441  ops/us
-dataStructures.JMHHashMapBenchmark.hashMapGetMissingKey              thrpt   30  65.518 - 0.933  ops/us
-dataStructures.JMHJavaUtilHashMapBenchmark.hashMapGet                thrpt   30  66.298 - 0.090  ops/us
-dataStructures.JMHJavaUtilHashMapBenchmark.hashMapGetMissingKey      thrpt   30  71.121 - 0.607  ops/us
-dataStructures.JMHObjectCacheBenchmark.cacheTryKey                   thrpt   30  16.654 - 0.136  ops/us
-dataStructures.JMHObjectCacheBenchmark.cacheTryMissingKey            thrpt   30  54.736 - 1.013  ops/us
 chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.randomRead           ss   16   0.829 - 0.075    s/op
 chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.successiveRead       ss   16   0.098 - 0.005    s/op
 chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.randomWrite         ss   16   1.238 - 0.133    s/op

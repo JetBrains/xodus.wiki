@@ -19,27 +19,27 @@ In short, [Environment](https://github.com/JetBrains/xodus/blob/master/openAPI/s
 
 ## Data Environments
 
-To open an Environment, create an instance of Environment with the help of the [Environments](https://github.com/JetBrains/xodus/blob/master/environment/src/main/java/jetbrains/exodus/env/Environments.java) utility class.
+To open an Environment, create an instance of `Environment` with the help of the [Environments](https://github.com/JetBrains/xodus/blob/master/environment/src/main/java/jetbrains/exodus/env/Environments.java) utility class.
 ```java
 Environment env = Environments.newInstance("/home/me/.myAppData");
 ```
 This method opens an existing database or creates a new database in the directory that is passed as a parameter. It is not possible to share a single database directory between different environments. Any attempt to do this (from within any process, current or not) fails.
 
-This method creates Environment with default settings. To open Environment with custom settings, use the [EnvironmentConfig](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/EnvironmentConfig.java) class. For example, to open an environment with garbage collection disabled:
+This method creates an `Environment` with default settings. To open an `Environment` with custom settings, use the [EnvironmentConfig](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/EnvironmentConfig.java) class. For example, to open an environment with garbage collection disabled:
 ```java
 Environment env = Environments.newInstance("/home/me/.myAppData", new EnvironmentConfig().setGcEnabled(false));
 ```
-If you want to bind transactions to Java threads using the Environments class, you can also open a [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java):
+If you want to bind transactions to Java threads using the **Environments** class, you can also open a [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java):
 ```java
 ContextualEnvironment env = Environments.newContextualInstance("/home/me/.myAppData");
 ```
 A contextual environment is always aware of the transaction that is started in the current thread. The `getCurrentTransaction()` method returns the instance of a transaction that is created in current thread, if it exists. The `getAndCheckCurrentTransaction()` method returns a not-null instance of the current transaction or throws `ExodusException` if there is no transaction.
 
-When you are finished working with the Environment, you should close it:
+When you are finished working with the `Environment`, you should close it:
 ```java
 env.close();
 ```
-Before closing Environment, all transactions created against it should be finished (committed or aborted). By default, it will fail if this requirement is not met.
+Before closing the `Environment`, all transactions created against it should be finished (committed or aborted). By default, it will fail if this requirement is not met.
 
 ## Transactions
 
@@ -94,7 +94,7 @@ To execute a `TransactionalExecutable` or compute a `TransactionalComputable` in
 
 ## ByteIterables
 
-Any key and value should be a [ByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterable.java). ByteIterable is a mix of iterable and array. It lets you lazily enumerate bytes without boxing. On the other hand, you can get its length using the `getLength()` method. Generally, iterating over bytes of `ByteIterable` is performed by means of getting [ByteIterator](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterator.java). `ByteIterable` is a Comparable. The order of ByteIterables is defined like [this](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/util/ByteIterableUtil.java#L26):
+Any key and value should be a [ByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterable.java). A `ByteIterable` is a mix of iterable and array. It lets you lazily enumerate bytes without boxing. On the other hand, you can get its length using the `getLength()` method. Generally, iterating over bytes of `ByteIterable` is performed by means of getting [ByteIterator](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteIterator.java). Multiple `ByteIterable`s are comparable. The order of a `ByteIterable` is defined like [this](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/util/ByteIterableUtil.java#L26):
 ```java
 public static int compare(@NotNull final ByteIterable key1, @NotNull final ByteIterable key2) {
     return compare(key1.getBytesUnsafe(), key1.getLength(), key2.getBytesUnsafe(), key2.getLength());
@@ -115,7 +115,7 @@ public static int compare(@NotNull final byte[] key1, final int len1, @NotNull f
 }
 ```  
 There are several built-in byte iterables:<br>
-- [ArrayByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ArrayByteIterable.java) is useful to create a ByteIterable from a byte array or its part.
+- [ArrayByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ArrayByteIterable.java) is useful to create a `ByteIterable` from a byte array or its part.
 - [ByteBufferByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/ByteBufferByteIterable.java) is (similarly to `ArrayByteIterable`) an adapter to `java.nio.ByteBuffer`.
 - [FileByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FileByteIterable.java) can be used to iterate over a region of a file.   
 - [FixedLengthByteIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/FixedLengthByteIterable.java) helps to create a new `ByteIterable` as a part of another (source) `ByteIterable`.
@@ -123,7 +123,7 @@ There are several built-in byte iterables:<br>
 
 ## Bindings
 
-Bindings are used to represent comparable Java objects as a ByteIterable. There are several inheritors of the [ComparableBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableBinding.java) class that let you serialize the value of any Java primitive type or `java.lang.String` to a `ByteIterable`, as well as deserialize a `ByteIterable` to a value. Bindings save the order of values. This means that the greater the value, the greater the `ByteIterable` entry. All inheritors of the [ComparableBinding] class contain two static methods: one for getting the `ByteIterable` entry from a value, and another for getting value from an entry. For example, [ByteBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ByteBinding.java) contains the following methods:
+Bindings are used to represent comparable Java objects as a `ByteIterable`. There are several inheritors of the [ComparableBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableBinding.java) class that let you serialize the value of any Java primitive type or `java.lang.String` to a `ByteIterable`, as well as deserialize a `ByteIterable` to a value. Bindings save the order of values. This means that the greater the value, the greater the `ByteIterable` entry. All inheritors of the [ComparableBinding] class contain two static methods: one for getting the `ByteIterable` entry from a value, and another for getting value from an entry. For example, [ByteBinding](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ByteBinding.java) contains the following methods:
 ```java
 public static byte entryToByte(@NotNull final ByteIterable entry);
 
@@ -145,7 +145,7 @@ The lower the value, the shorter the compressed entry. In some cases, compressed
 
 ## Stores
 
-To open a store, you need an instance of Environment and an open transaction. Stores can be opened with and without duplicate keys, with and without key prefixing. This is controlled by the `StoreConfig` enum. For example, with a store name `"MyStore"` and `txn` as an instance of Transaction:
+To open a store, you need an instance of `Environment` and an open transaction. Stores can be opened with and without duplicate keys, with and without key prefixing. This is controlled by the `StoreConfig` enum. For example, with a store name `"MyStore"` and `txn` as an instance of `Transaction`:
 ```java
 // opening a store without key duplicates and without prefixing
 Store store = env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES, txn);
@@ -156,7 +156,7 @@ store = env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES_WITH_PREFIXING, 
 // opening a store with key duplicates and with prefixing
 store = env.openStore("MyStore", StoreConfig.WITH_DUPLICATES_WITH_PREFIXING, txn);
 ```
-If the "MyName" store doesn't exist, it is created after the transaction is flushed or committed. If it is known that a store definitely exists, it can be opened with the `StoreConfig.USE_EXISTING` configuration. In this case, you don't need to know whether the store can have duplicate keys or was created with key prefixing.
+If the `"MyName"` store doesn't exist, it is created after the transaction is flushed or committed. If it is known that a store definitely exists, it can be opened with the `StoreConfig.USE_EXISTING` configuration. In this case, you don't need to know whether the store can have duplicate keys or was created with key prefixing.
 
 Stores with and without key prefixing are implemented by different types of search trees. [Patricia trie](http://en.wikipedia.org/wiki/Radix_tree) is the type of search tree for stores with key prefixing, and a kind of [B+tree](http://en.wikipedia.org/wiki/B%2B_tree) - for stores without key prefixing. These differ in performance characteristics: stores with key prefixing have better random key access, whereas stores without key prefixing are preferable for sequential access in order of keys.
 
@@ -248,7 +248,7 @@ try (Cursor cursor = store.openCursor(txn)) {
 
 #### Deleting key/value Pairs
 
-For stores with duplicate keys=s, you can't delete given key/value pair with `Store` methods. Cursor lets you navigate to a specified key/value pair and delete it: 
+For stores with duplicate keys, you can't delete given key/value pair with `Store` methods. The `Cursor` method lets you navigate to a specified key/value pair and delete it: 
 ```java
 try (Cursor cursor = store.openCursor(txn)) {
     if (cursor.getSearchBoth(key, value)) {

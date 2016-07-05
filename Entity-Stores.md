@@ -26,17 +26,17 @@ To open or create an entity store, create an instance of [PersistentEntityStore]
 ```java
 PersistentEntityStore entityStore = PersistentEntityStores.newInstance("/home/me/.myAppData");
 ```
-**PersistentEntityStore** works over **Environment**, so the method that is shown above implicitly creates an **Environment** with the same location. Each **PersistentEntityStore** has a name. You can create several entity stores with different names over an **Environment**. If you don't specify a name, the [default name](https://github.com/JetBrains/xodus/blob/master/entity-store/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStores.java#L30) is used. 
+`PersistentEntityStore` works over `Environment`, so the method that is shown above implicitly creates an `Environment` with the same location. Each `PersistentEntityStore` has a name. You can create several entity stores with different names over an `Environment`. If you don't specify a name, the [default name](https://github.com/JetBrains/xodus/blob/master/entity-store/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStores.java#L30) is used. 
 
-**PersistentEntityStore** has different methods to create an instance of a **PersistentEntityStore**. In addition to the underlying **Environment**, you can specify [BlobValut](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/BlobVault.java) and [PersistentEntityStoreConfig](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java). **BlobVault** is a base class that describes an interface to binary large objects (BLOBs) that are used internally by the implementation of a **PersistentEntityStore**. If you don't specify a **BlobVault** when you create a **PersistentEntityStore**, an instance of the [FileSystemBlobVault](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/FileSystemBlobVault.java) class is used. If you don't specify the **PersistentEntityStoreConfig** when you create a **PersistentEntityStore**, [PersistentEntityStoreConfig.DEFAULT](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java#L58) is used.
+`PersistentEntityStore` has different methods to create an instance of a `PersistentEntityStore`. In addition to the underlying `Environment`, you can specify the [BlobValut](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/BlobVault.java) and [PersistentEntityStoreConfig](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java). `BlobVault` is a base class that describes an interface to binary large objects (BLOBs) that are used internally by the implementation of a `PersistentEntityStore`. If you don't specify a `BlobVault` when you create a `PersistentEntityStore`, an instance of the [FileSystemBlobVault](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/FileSystemBlobVault.java) class is used. If you don't specify the `PersistentEntityStoreConfig` when you create a `PersistentEntityStore`, [PersistentEntityStoreConfig.DEFAULT](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java#L58) is used.
 
-Like [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java), **PersistentEntityStore** is always aware of the transaction that is started in the current thread. The [getCurrentTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L71) method returns the transaction that is started in the current thread or null if there is no such transaction.
+Like [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java), `PersistentEntityStore` is always aware of the transaction that is started in the current thread. The [getCurrentTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L71) method returns the transaction that is started in the current thread or null if there is no such transaction.
 
-When you are finished working with a **PersistentEntityStore**, call the `close()` method.
+When you are finished working with a `PersistentEntityStore`, call the `close()` method.
 
 ##Transactions
 
-[Entity store transactions](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) are quite similar to the **Environment** layer transactions. To manually start a transaction, use [beginTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L54):
+[Entity store transactions](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) are quite similar to the `Environment` layer transactions. To manually start a transaction, use [beginTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L54):
 ```java
 final StoreTransaction txn = store.beginTransaction(); 
 ```
@@ -44,7 +44,7 @@ or [beginReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/o
 ```java
 final StoreTransaction txn = store.beginReadonlyTransaction();
 ```
-An attempt to modify data in a read-only transaction fails with a **ReadonlyTransactionException**.
+An attempt to modify data in a read-only transaction fails with a `ReadonlyTransactionException`.
  
 Any transaction should be finished, meaning that it is either aborted or committed. The transaction can also be flushed or reverted. The methods `commit()` and `flush()` return `true` if they succeed. If any method returns `false`, a database version mismatch has occurred. In this case, there are two possibilities: to abort the transaction and finish or revert the transaction and continue. An unsuccessful flush implicitly reverts the transaction and moves it to the latest (newest) database snapshot, so database operations can be repeated against it:
 ```java
@@ -165,14 +165,14 @@ As you can see, `EntityIterable` is `Iterable<Entity>`.
 
 ####EntityIterable
 
-`EntityIterate` lets you lazily iterate over entities. **EntityIterable** is valid only against a particular database snapshot, so finishing the transaction or moving it to the newest snapshot (`flush()`, `revert()`) breaks the iteration. If you need to flush the current transaction during an iteration over an `EntityIterable`, you have to manually load the entire entity iterable to a list and then iterate over the list. 
+`EntityIterate` lets you lazily iterate over entities. `EntityIterable` is valid only against a particular database snapshot, so finishing the transaction or moving it to the newest snapshot (`flush()`, `revert()`) breaks the iteration. If you need to flush the current transaction during an iteration over an `EntityIterable`, you have to manually load the entire entity iterable to a list and then iterate over the list. 
 
 You can find out the size of `EntityIterable` without iterating:
 ```java
 final long userCount = txn.getAll("User).size();
 ```
 
-Even though the `size()` method performs faster than an iteration, it can be quite slow for some iterables. Xodus does a lot of caching internally, so sometimes the size of an **EntityIterable** can be computed quite quickly. You can check if it can be computed quickly by using the `count()` method:
+Even though the `size()` method performs faster than an iteration, it can be quite slow for some iterables. Xodus does a lot of caching internally, so sometimes the size of an `EntityIterable` can be computed quite quickly. You can check if it can be computed quickly by using the `count()` method:
 ```java
 final long userCount = txn.getAll("User").count();
 if (userCount >= 0) {
@@ -333,8 +333,6 @@ Sorting can be stable. For example, to get users sorted by `login` in ascending 
 final EntityIterable sortedUsers = txn.sort("User", "login", txn.sort("User", "fullName", false), true);
 ```
 You can implement custom sorting algorithms with `EntityIterable.reverse()`. Wrap the sort results from `EntityIterable` with `EntityIterable.asSortResult()`. This lets the sorting engine recognize the sort result and use a stable sorting algorithm. If the source is not a sort result, the engine uses a non-stable sorting algorithm which is generally faster.  
-
-####Other Goodies
 
 
 

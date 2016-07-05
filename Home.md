@@ -40,7 +40,7 @@ There are three different ways to deal with data, which results in three differe
 
 Before you start coding, choose the API layer that is most suitable for your project needs. The choice determines which set of artifacts your project depends on. Whichever API you chose, you have to create an instance of `Environment`. **Entity Store** and **VFS** both work on top of **Environment**. 
 
-Consider the simplest sample using the **Environments layer**. Start by creating an instance of **Environment**:
+Consider the simplest sample using the **Environments** layer. Start by creating an instance of `Environment`:
 ```java
 final Environment env = Environments.newInstance("/Users/me/.myAppData");
 ```
@@ -53,7 +53,7 @@ final Store store = env.computeInTransaction(new TransactionalComputable<Store>(
     }
 });
 ```
-Here, a transactional closure is used as the simplest way to manage transactions and updates within a transaction. Once you get a `Store` object, you can put values by keys in it and get values by keys from it. On the **Environment** layer, all data is binary and untyped, and it is represented by `ByteIterable` instances. **ByteIterable** is a kind of byte array or `Iterable<Byte>`. Prepare the data and proceed with a closure to put it into the store:
+Here, a transactional closure is used as the simplest way to manage transactions and updates within a transaction. Once you get a `Store` object, you can put values by keys in it and get values by keys from it. On the `Environment` layer, all data is binary and untyped, and it is represented by `ByteIterable` instances. `ByteIterable` is a kind of byte array or `Iterable<Byte>`. Prepare the data and proceed with a closure to put it into the store:
 ```java
 final ByteIterable key = StringBinding.stringToEntry("myKey");
 final ByteIterable value = StringBinding.stringToEntry("myValue");
@@ -74,6 +74,6 @@ env.computeInReadonlyTransaction(new TransactionalComputable<ByteIterable>() {
     }
 });
 ```
-After you stop using **Environment**, invoke `env.close()`.
+After you stop using `Environment`, invoke `env.close()`.
 
 Read more about [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores) and [Virtual File Systems](https://github.com/JetBrains/xodus/wiki/Virtual-File-Systems). See how to [manage dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies) of your project. 

@@ -1,17 +1,17 @@
-[JMH](http://openjdk.java.net/projects/code-tools/jmh/) is used to build and run benchmarks. [Benchmark results](https://github.com/JetBrains/xodus/blob/master/benchmarksresults.txt) are obtained on a PC running under Windows 7 with Intel(R) Core(TM) i7-3770 3.4 GHz CPU and 64-bit JRE build 1.8.0_77-b03 with the following parameters: `-Xms1g -Xmx1g`. Nothing else is configured, tests run with default settings. To get results in your environment, run in the project root directory:
+[JMH](http://openjdk.java.net/projects/code-tools/jmh/) is used to build and run benchmarks. [Benchmark results](https://github.com/JetBrains/xodus/blob/master/benchmarksresults.txt) are obtained on a PC running under Windows 7 with Intel(R) Core(TM) i7-3770 3.4 GHz CPU and 64-bit JRE build 1.8.0_77-b03 with the following parameters: `-Xms1g -Xmx1g`. Nothing else is configured and tests run with default settings. To get results in your environment, run in the project root directory:
 
     ./gradlew testBenchmarksJMH
 
 #### Tokyo Cabinet Benchmark
 
-[Tokyo Cabinet Benchmark](http://fallabs.com/tokyocabinet/benchmark.pdf) is useful for comparison of performance of key/value storages. For one million 8-char string keys ('00000000', '00000001', etc.) and values equal to the keys, 4 operations are measured:
+[Tokyo Cabinet Benchmark](http://fallabs.com/tokyocabinet/benchmark.pdf) is useful for comparing the performance of key/value storages. For one million 8-char string keys ('00000000', '00000001', etc.) and values equal to the keys, four operations are measured:
 
-1. writing all key/value pairs in ascedning order;
+1. writing all key/value pairs in ascending order;
 2. writing all key/value pairs in random order;
-3. reading all key/value pairs in ascedning order;
+3. reading all key/value pairs in ascending order;
 4. reading all key/value pairs in random order.
 
-Currently benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with and without key prefixing, [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, and [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map).
+Currently, benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with and without key prefixing, [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, and [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map).
 
 <pre><code>
 # Run complete. Total time: 02:13:06

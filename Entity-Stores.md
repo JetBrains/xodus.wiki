@@ -1,4 +1,4 @@
-The **Entity Stores** layer is designed to access data as [entities](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Entity.java) with attributes and links. Use a [transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) to create, modify, read and query data. Transactions are quite similar to [those](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) on the Environments layer, though the Entity Store API is much richer in terms of querying data. API as well as implementation live in the _jetbrains.exodus.entitystore_ package.
+The **Entity Stores** layer is designed to access data as [entities](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Entity.java) with attributes and links. Use a [transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) to create, modify, read and query data. Transactions are quite similar to [those](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) on the **Environments** layer, though the **Entity Store** API is much richer in terms of querying data. The API and the implementation live in the _jetbrains.exodus.entitystore_ package.
 
 [PersistentEntityStore](https://github.com/JetBrains/xodus/wiki/Entity-Stores#persistententitystore)
 <br>[Transactions](https://github.com/JetBrains/xodus/wiki/Entity-Stores#transactions)
@@ -26,17 +26,17 @@ To open or create an entity store, create an instance of [PersistentEntityStore]
 ```java
 PersistentEntityStore entityStore = PersistentEntityStores.newInstance("/home/me/.myAppData");
 ```
-PersistentEntityStore works over Environment, so the method that is shown above implicitly creates Environment with the same location. PersistentEntityStore has a name. You can create several entity stores with different names over an Environment. If you don't specify a name, the [default name](https://github.com/JetBrains/xodus/blob/master/entity-store/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStores.java#L30) is used. 
+**PersistentEntityStore** works over **Environment**, so the method that is shown above implicitly creates an **Environment** with the same location. Each **PersistentEntityStore** has a name. You can create several entity stores with different names over an **Environment**. If you don't specify a name, the [default name](https://github.com/JetBrains/xodus/blob/master/entity-store/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStores.java#L30) is used. 
 
-PersistentEntityStores has different methods to create an instance of PersistentEntityStore. In addition to the underlying Environment, you can specify [BlobValut](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/BlobVault.java) and [PersistentEntityStoreConfig](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java). BlobVault is a base class that describes an interface to binary large objects (BLOBs) that are used internally by the implementation of PersistentEntityStore. If you don't specify BlobVault when you create a PersistentEntityStore, an instance of the [FileSystemBlobVault](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/FileSystemBlobVault.java) class is used. If you don't specify PersistentEntityStoreConfig when you create a PersistentEntityStore, [PersistentEntityStoreConfig.DEFAULT](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java#L58) is used.
+**PersistentEntityStore** has different methods to create an instance of a **PersistentEntityStore**. In addition to the underlying **Environment**, you can specify [BlobValut](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/BlobVault.java) and [PersistentEntityStoreConfig](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java). **BlobVault** is a base class that describes an interface to binary large objects (BLOBs) that are used internally by the implementation of a **PersistentEntityStore**. If you don't specify a **BlobVault** when you create a **PersistentEntityStore**, an instance of the [FileSystemBlobVault](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/FileSystemBlobVault.java) class is used. If you don't specify the **PersistentEntityStoreConfig** when you create a **PersistentEntityStore**, [PersistentEntityStoreConfig.DEFAULT](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java#L58) is used.
 
-Like [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java), PersistentEntityStore is always aware of the transaction that is started in the current thread. Method [getCurrentTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L71) returns the transaction that is started in the current thread or null if there is no such transaction.
+Like [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java), **PersistentEntityStore** is always aware of the transaction that is started in the current thread. The [getCurrentTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L71) method returns the transaction that is started in the current thread or null if there is no such transaction.
 
-When you are finished working with PersistentEntityStore, call the `close()` method.
+When you are finished working with a **PersistentEntityStore**, call the `close()` method.
 
 ##Transactions
 
-[Entity store transactions](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) are quite similar to the Environment layer transactions. To manually start a transaction, use [beginTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L54):
+[Entity store transactions](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) are quite similar to the **Environment** layer transactions. To manually start a transaction, use [beginTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L54):
 ```java
 final StoreTransaction txn = store.beginTransaction(); 
 ```
@@ -44,7 +44,7 @@ or [beginReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/o
 ```java
 final StoreTransaction txn = store.beginReadonlyTransaction();
 ```
-An attempt to modify data in a read-only transaction fails with ReadonlyTransactionException.
+An attempt to modify data in a read-only transaction fails with a **ReadonlyTransactionException**.
  
 Any transaction should be finished, meaning that it is either aborted or committed. The transaction can also be flushed or reverted. The methods `commit()` and `flush()` return `true` if they succeed. If any method returns `false`, a database version mismatch has occurred. In this case, there are two possibilities: to abort the transaction and finish or revert the transaction and continue. An unsuccessful flush implicitly reverts the transaction and moves it to the latest (newest) database snapshot, so database operations can be repeated against it:
 ```java
@@ -69,7 +69,7 @@ If you don't care for such spinning and don't want to control the results of `fl
 
 ##Entities
 
-Entities can have properties and blobs, and can be linked. Each property, blob, or link is identified by its name. Although entity properties are expected to be `Comparable`, only Java primitive types, Strings, and [ComparableSet](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableSet.java) values can be used by default. Use the [PersistentEntityStore.registerCustomPropertyType()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L57) method to define your own property type.
+**Entities** can have properties and blobs, and can be linked. Each property, blob, or link is identified by its name. Although entity properties are expected to be `Comparable`, only Java primitive types, Strings, and [ComparableSet](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableSet.java) values can be used by default. Use the [PersistentEntityStore.registerCustomPropertyType()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L57) method to define your own property type.
 
 Imagine that your application must include a user management system. All further samples imply that you have accessible `StoreTransaction txn`. Let's create a new user:
 ```java
@@ -115,7 +115,7 @@ if (userProfile != null) {
     // read properties of userProfile
 }
 ```
-The method `setLink()` sets the new link and overrides previous one. It is also possible to add a new link that does not affect existing links. Suppose users can be logged in with the help of different _AuthModules_, such as LDAP or OpenId. It makes sense to create an entity for each auth module and link it with the user:
+The method `setLink()` sets the new link and overrides previous one. It is also possible to add a new link that does not affect existing links. Suppose users can be logged in with the help of different _AuthModules_, such as LDAP or OpenID. It makes sense to create an entity for each auth module and link it with the user:
 ```java
 final Entity authModule = txn.newEntity("AuthModule");
 authModule.setProperty("type", "LDAP");
@@ -139,7 +139,7 @@ user.deleteLinks("authModule);
  
 ##Blobs
 
-Some properties cannot be expressed as Strings or primitive types, or their values are too large. For these cases, it is better to save large strings (like user's biography) in a blob string instead of a property. For raw binary data like images and media, use blobs:
+Some properties cannot be expressed as Strings or primitive types, or their values are too large. For these cases, it is better to save large strings (like the biography of a user) in a blob string instead of a property. For raw binary data like images and media, use blobs:
 ```java
 userProfile.setBlobString("bio", bio);
 userProfile.setBlob("avatar", file);
@@ -165,14 +165,14 @@ As you can see, `EntityIterable` is `Iterable<Entity>`.
 
 ####EntityIterable
 
-`EntityIterate` lets you lazily iterate over entities. EntityIterable is valid only against a particular database snapshot, so finishing the transaction or moving it to the newest snapshot (`flush()`, `revert()`) breaks the iteration. If you need to flush the current transaction during an iteration over an `EntityIterable`, you have to manually load the entire entity iterable to a list and then iterate over the list. 
+`EntityIterate` lets you lazily iterate over entities. **EntityIterable** is valid only against a particular database snapshot, so finishing the transaction or moving it to the newest snapshot (`flush()`, `revert()`) breaks the iteration. If you need to flush the current transaction during an iteration over an `EntityIterable`, you have to manually load the entire entity iterable to a list and then iterate over the list. 
 
 You can find out the size of `EntityIterable` without iterating:
 ```java
 final long userCount = txn.getAll("User).size();
 ```
 
-Even though the `size()` method performs faster than an iteration, it can be quite slow for some iterables. Xodus does a lot of caching internally, so sometimes the size of an EntityIterable can be computed quite quickly. You can check if it can be computed quickly by using the `count()` method:
+Even though the `size()` method performs faster than an iteration, it can be quite slow for some iterables. Xodus does a lot of caching internally, so sometimes the size of an **EntityIterable** can be computed quite quickly. You can check if it can be computed quickly by using the `count()` method:
 ```java
 final long userCount = txn.getAll("User").count();
 if (userCount >= 0) {
@@ -332,7 +332,7 @@ Sorting can be stable. For example, to get users sorted by `login` in ascending 
 ```java
 final EntityIterable sortedUsers = txn.sort("User", "login", txn.sort("User", "fullName", false), true);
 ```
-You can implement custom sorting algorithms with `EntityIterable.reverse()`. Wrap the sort results from `EntityIterable` with `EntityIterable.asSortResult()`. This lets the sorting engine recognize the sort result and use a stable sorting algorithm. If the source is not a sort result, the engine uses a non-stable sorting algorithm which is faster in general.  
+You can implement custom sorting algorithms with `EntityIterable.reverse()`. Wrap the sort results from `EntityIterable` with `EntityIterable.asSortResult()`. This lets the sorting engine recognize the sort result and use a stable sorting algorithm. If the source is not a sort result, the engine uses a non-stable sorting algorithm which is generally faster.  
 
 ####Other Goodies
 
@@ -340,4 +340,4 @@ You can implement custom sorting algorithms with `EntityIterable.reverse()`. Wra
 
 ##Sequences
 
-[Sequences](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Sequence.java) let you  get unique successive non-negative long IDs. Sequences are named. You can request a sequence by name with the `StoreTransaction.getSequence()` method. Sequences are persistent, which means that _any_ flushed or committed transaction saves all dirty (modified) sequences which were requested by transactions created against the current EntityStore.
+[Sequences](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Sequence.java) let you  get unique successive non-negative long IDs. Sequences are named. You can request a sequence by name with the `StoreTransaction.getSequence()` method. Sequences are persistent, which means that _any_ flushed or committed transaction saves all dirty (modified) sequences which were requested by transactions created against the current `EntityStore`.

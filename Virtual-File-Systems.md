@@ -16,7 +16,7 @@ In the following examples, we assume that all operations are performed inside a 
 ```java
 final File file = vfs.createFile(txn, "myFile");
 ```
-"myFile" is a _path_ of the file. This method throws `FileExistsException` on an attempt to create a file with the path of any other existing file. Path is an abstract string and can be used to codify a hierarchy, though `VirtualFileSystem` doesn't contain methods to enumerate files by a path prefix. 
+`"myFile"` is the _path_ of the file. This method throws `FileExistsException` on an attempt to create a file with the path of any other existing file. The path is an abstract string and can be used to codify a hierarchy, though `VirtualFileSystem` doesn't contain methods to enumerate files by a path prefix. 
 
 The file does not appear in the file system until the transaction is flushed or committed. You can also create a file with the `openFile()` method:
 ```java

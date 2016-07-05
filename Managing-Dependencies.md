@@ -21,7 +21,7 @@ If your project uses the [Environments](https://github.com/JetBrains/xodus/wiki/
 <dependency>
     <groupId>org.jetbrains.xodus</groupId>
     <artifactId>xodus-environment</artifactId>
-    <version>1.0.0version>
+    <version>1.0.0</version>
 </dependency>
 ```
 ```groovy

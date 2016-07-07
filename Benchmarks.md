@@ -11,7 +11,7 @@
 3. reading all key/value pairs in ascending order;
 4. reading all key/value pairs in random order.
 
-Currently, benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with and without key prefixing, [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, and [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map).
+Currently, benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with and without key prefixing, [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, and [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map). All the scores are in seconds per single benchmark run for one million keys. Excerpt of the output of the build running benchmarks is as follows:
 
 <pre><code>
 # Run complete. Total time: 02:13:06
@@ -42,3 +42,14 @@ mapdb.JMHMapDbTokyoCabinetReadBenchmark.successiveRead                  ss   16 
 mapdb.JMHMapDbTokyoCabinetWriteBenchmark.randomWrite                    ss   16  21.822 - 0.380    s/op
 mapdb.JMHMapDbTokyoCabinetWriteBenchmark.successiveWrite                ss   16  26.588 - 0.517    s/op
 </code></pre>
+
+The same results in table form:
+<table>
+<tr><td></td><th>Random Read</th><th>Successive Read</th><th>Random Write</th><th>Successive Write</th></tr>
+<tr><th><a href="https://github.com/JetBrains/xodus/wiki/Environments#store">Xodus store</a> with key prefixing</th><td>1.289</td><td>0.292</td><td>1.661</td><td>0.777</td></tr>
+<tr><th><a href="https://github.com/JetBrains/xodus/wiki/Environments#store">Xodus store</a> without key prefixing</th><td>2.692</td><td>0.117</td><td>2.208</td><td>0.699</td></tr>
+<tr><th><a href="http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html">BDB JE</a> database with key prefixing</th><td>3.504</td><td>1.302</td><td>5.905</td><td>3.411</td></tr>
+<tr><th><a href="http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html">BDB JE</a> database  without key prefixing</th><td>3.208</td><td>1.252</td><td>5.844</td><td>3.441</td></tr>
+<tr><th><a href="https://github.com/jankotek/MapDB">MapDB</a> tree map</th><td>6.705</td><td>0.274</td><td>21.822</td><td>26.588</td></tr>
+<tr><th><a href="https://github.com/OpenHFT/Chronicle-Map">Chronicle Map</a></th><td>0.829</td><td>0.098</td><td>1.238</td><td>1.184</td></tr>
+</table>

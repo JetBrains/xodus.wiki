@@ -141,7 +141,7 @@ public static ArrayByteIterable longToCompressedEntry(final long object);
 
 public static long compressedEntryToLong(@NotNull final ByteIterable bi);
 ```
-The lower the value, the shorter the compressed entry. In some cases, compressed entries let you significantly decrease database size. Serialization of non-negative integers and longs to compressed entries also saves the order of each value.   
+The lower the value, the shorter the compressed entry. In some cases, compressed entries let you significantly decrease database size. Serialization of non-negative integers and longs to compressed entries also saves the order of values.
 
 ## Stores
 

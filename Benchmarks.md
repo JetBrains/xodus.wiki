@@ -11,7 +11,7 @@
 3. reading all key/value pairs in ascending order;
 4. reading all key/value pairs in random order.
 
-Currently, benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with (BTree) and without key prefixing (Patricia tree), [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, and [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map). All the scores are in seconds per single benchmark run for one million keys. Excerpt of the output of the build running benchmarks is as follows:
+Currently, benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with key prefixing (Patricia tree) and without (BTree), [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, and [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map). All the scores are in seconds per single benchmark run for one million keys. Excerpt of the output of the build running benchmarks is as follows:
 
 <pre><code>
 # Run complete. Total time: 02:13:06

@@ -21,14 +21,14 @@ chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.randomRead           ss   16 
 chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.successiveRead       ss   16   0.098 - 0.005    s/op
 chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.randomWrite         ss   16   1.238 - 0.133    s/op
 chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.successiveWrite     ss   16   1.184 - 0.099    s/op
-env.JMHEnvTokyoCabinetReadBenchmark.randomRead                          ss   60   2.692 - 0.045    s/op
-env.JMHEnvTokyoCabinetReadBenchmark.successiveRead                      ss   60   0.117 - 0.005    s/op
-env.JMHEnvTokyoCabinetWriteBenchmark.randomWrite                        ss   60   2.208 - 0.046    s/op
-env.JMHEnvTokyoCabinetWriteBenchmark.successiveWrite                    ss   60   0.699 - 0.018    s/op
-env.JMHEnvWithPrefixingTokyoCabinetReadBenchmark.randomRead             ss   60   1.289 - 0.020    s/op
-env.JMHEnvWithPrefixingTokyoCabinetReadBenchmark.successiveRead         ss   60   0.292 - 0.048    s/op
-env.JMHEnvWithPrefixingTokyoCabinetWriteBenchmark.randomWrite           ss   60   1.661 - 0.074    s/op
-env.JMHEnvWithPrefixingTokyoCabinetWriteBenchmark.successiveWrite       ss   60   0.777 - 0.064    s/op
+env.JMHEnvTokyoCabinetReadBenchmark.randomRead                          ss   60   2.301 - 0.044    s/op
+env.JMHEnvTokyoCabinetReadBenchmark.successiveRead                      ss   60   0.087 - 0.005    s/op
+env.JMHEnvTokyoCabinetWriteBenchmark.randomWrite                        ss   60   2.208 - 0.054    s/op
+env.JMHEnvTokyoCabinetWriteBenchmark.successiveWrite                    ss   60   0.691 - 0.014    s/op
+env.JMHEnvWithPrefixingTokyoCabinetReadBenchmark.randomRead             ss   60   1.189 - 0.022    s/op
+env.JMHEnvWithPrefixingTokyoCabinetReadBenchmark.successiveRead         ss   60   0.271 - 0.047    s/op
+env.JMHEnvWithPrefixingTokyoCabinetWriteBenchmark.randomWrite           ss   60   1.667 - 0.070    s/op
+env.JMHEnvWithPrefixingTokyoCabinetWriteBenchmark.successiveWrite       ss   60   0.769 - 0.067    s/op
 je.JMH_JETokyoCabinetReadBenchmark.randomRead                           ss   60   3.208 - 0.027    s/op
 je.JMH_JETokyoCabinetReadBenchmark.successiveRead                       ss   60   1.252 - 0.189    s/op
 je.JMH_JETokyoCabinetWriteBenchmark.randomWrite                         ss   60   5.844 - 0.145    s/op
@@ -46,8 +46,8 @@ mapdb.JMHMapDbTokyoCabinetWriteBenchmark.successiveWrite                ss   16 
 The same results in table form:
 <table>
 <tr><td></td><th>Random Read</th><th>Successive Read</th><th>Random Write</th><th>Successive Write</th></tr>
-<tr><th><a href="https://github.com/JetBrains/xodus/wiki/Environments#stores">Xodus store</a> with key prefixing</th><td>1.289</td><td>0.292</td><td>1.661</td><td>0.777</td></tr>
-<tr><th><a href="https://github.com/JetBrains/xodus/wiki/Environments#stores">Xodus store</a> without key prefixing</th><td>2.692</td><td>0.117</td><td>2.208</td><td>0.699</td></tr>
+<tr><th><a href="https://github.com/JetBrains/xodus/wiki/Environments#stores">Xodus store</a> with key prefixing</th><td>1.189</td><td>0.271</td><td>1.667</td><td>0.769</td></tr>
+<tr><th><a href="https://github.com/JetBrains/xodus/wiki/Environments#stores">Xodus store</a> without key prefixing</th><td>2.301</td><td>0.087</td><td>2.208</td><td>0.691</td></tr>
 <tr><th><a href="http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html">BDB JE</a> database with key prefixing</th><td>3.504</td><td>1.302</td><td>5.905</td><td>3.411</td></tr>
 <tr><th><a href="http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html">BDB JE</a> database  without key prefixing</th><td>3.208</td><td>1.252</td><td>5.844</td><td>3.441</td></tr>
 <tr><th><a href="https://github.com/jankotek/MapDB">MapDB</a> tree map</th><td>6.705</td><td>0.274</td><td>21.822</td><td>26.588</td></tr>

@@ -11,16 +11,16 @@
 3. reading all key/value pairs in ascending order;
 4. reading all key/value pairs in random order.
 
-Currently, benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with key prefixing (Patricia tree) and without (BTree), [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, and [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map). All the scores are in seconds per single benchmark run for one million keys. Excerpt of the output of the build running benchmarks is as follows:
+Currently, benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with key prefixing (Patricia tree) and without (BTree), [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map) and [H2 MVStore Map](http://www.h2database.com/html/mvstore.html). All the scores are in seconds per single benchmark run for one million keys. Excerpt of the output of the build running benchmarks is as follows:
 
 <pre><code>
 # Run complete. Total time: 02:13:06
 
 Benchmark                                                             Mode  Cnt   Score   Error   Units
-chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.randomRead           ss   16   0.829 - 0.075    s/op
-chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.successiveRead       ss   16   0.098 - 0.005    s/op
-chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.randomWrite         ss   16   1.238 - 0.133    s/op
-chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.successiveWrite     ss   16   1.184 - 0.099    s/op
+chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.randomRead           ss   16   0.589 - 0.013    s/op
+chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.successiveRead       ss   16   0.095 - 0.002    s/op
+chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.randomWrite         ss   16   0.897 - 0.030    s/op
+chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.successiveWrite     ss   16   0.803 - 0.060    s/op
 env.JMHEnvTokyoCabinetReadBenchmark.randomRead                          ss   60   2.301 - 0.044    s/op
 env.JMHEnvTokyoCabinetReadBenchmark.successiveRead                      ss   60   0.087 - 0.005    s/op
 env.JMHEnvTokyoCabinetWriteBenchmark.randomWrite                        ss   60   2.208 - 0.054    s/op
@@ -37,6 +37,10 @@ je.JMH_JEWithPrefixingTokyoCabinetReadBenchmark.randomRead              ss   60 
 je.JMH_JEWithPrefixingTokyoCabinetReadBenchmark.successiveRead          ss   60   1.302 - 0.200    s/op
 je.JMH_JEWithPrefixingTokyoCabinetWriteBenchmark.randomWrite            ss   60   5.905 - 0.205    s/op
 je.JMH_JEWithPrefixingTokyoCabinetWriteBenchmark.successiveWrite        ss   60   3.411 - 0.209    s/op
+h2.JMH_MVStoreTokyoCabinetReadBenchmark.randomRead                      ss   16  16.363 - 0.489    s/op
+h2.JMH_MVStoreTokyoCabinetReadBenchmark.successiveRead                  ss   16   0.102 - 0.004    s/op
+h2.JMH_MVStoreTokyoCabinetWriteBenchmark.randomWrite                    ss   16   2.239 - 0.260    s/op
+h2.JMH_MVStoreTokyoCabinetWriteBenchmark.successiveWrite                ss   16   0.692 - 0.212    s/op
 mapdb.JMHMapDbTokyoCabinetReadBenchmark.randomRead                      ss   16   6.705 - 0.196    s/op
 mapdb.JMHMapDbTokyoCabinetReadBenchmark.successiveRead                  ss   16   0.274 - 0.091    s/op
 mapdb.JMHMapDbTokyoCabinetWriteBenchmark.randomWrite                    ss   16  21.822 - 0.380    s/op
@@ -51,5 +55,6 @@ The same results in table form:
 <tr><th><a href="http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html">BDB JE</a> database with key prefixing</th><td>3.504</td><td>1.302</td><td>5.905</td><td>3.411</td></tr>
 <tr><th><a href="http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html">BDB JE</a> database  without key prefixing</th><td>3.208</td><td>1.252</td><td>5.844</td><td>3.441</td></tr>
 <tr><th><a href="https://github.com/jankotek/MapDB">MapDB</a> tree map</th><td>6.705</td><td>0.274</td><td>21.822</td><td>26.588</td></tr>
-<tr><th><a href="https://github.com/OpenHFT/Chronicle-Map">Chronicle Map</a></th><td>0.829</td><td>0.098</td><td>1.238</td><td>1.184</td></tr>
+<tr><th><a href="https://github.com/OpenHFT/Chronicle-Map">Chronicle Map</a></th><td>0.589</td><td>0.095</td><td>0.897</td><td>0.803</td></tr>
+<tr><th><a href="http://www.h2database.com/html/mvstore.html">H2 MVStore Map</a></th><td>16.363</td><td>0.102</td><td>2.239</td><td>0.692</td></tr>
 </table>

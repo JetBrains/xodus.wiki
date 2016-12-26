@@ -1,6 +1,6 @@
-[JMH](http://openjdk.java.net/projects/code-tools/jmh/) is used to build and run benchmarks. [Benchmark results](https://github.com/JetBrains/xodus/blob/master/benchmarksresults.txt) are obtained on a PC running under Windows 7 with Intel(R) Core(TM) i7-3770 3.4 GHz CPU and 64-bit JRE build 1.8.0_77-b03 with the following parameters: `-Xms1g -Xmx1g`. Nothing else is configured and tests run with default settings. To get results in your environment, run in the project root directory:
+[JMH Gradle Plugin](https://github.com/melix/jmh-gradle-plugin) is used to build and run benchmarks. Benchmark results are obtained on a PC running under Windows 7 with Intel(R) Core(TM) i7-3770 3.4 GHz CPU and 64-bit JRE build 1.8.0_77-b03 with the following parameters: `-Xms1g -Xmx1g`. Nothing else is configured and tests run with default settings. To get results in your environment, run in the project root directory:
 
-    ./gradlew benchmarks
+    ./gradlew clean jar jmh
 
 #### Tokyo Cabinet Benchmark
 

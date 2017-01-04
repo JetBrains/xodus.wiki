@@ -13,7 +13,7 @@
 
 Currently, benchmark results are available for [Xodus stores](https://github.com/JetBrains/xodus/wiki/Environments#stores) with key prefixing (Patricia tree) and without (BTree), [Berkeley DB JE](http://www.oracle.com/us/products/database/berkeley-db/je/overview/index.html) databases with and without key prefixing, [MapDb](https://github.com/jankotek/MapDB) tree map, [Chronicle Map](https://github.com/OpenHFT/Chronicle-Map) and [H2 MVStore Map](http://www.h2database.com/html/mvstore.html). All the scores are in seconds per single benchmark run for one million keys. Excerpt of the output of the build running benchmarks is as follows:
 
-<pre><code>
+```
 Benchmark                                                                  Mode  Cnt   Score   Error  Units
 j.e.b.chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.randomRead          ss   24   0.536 - 0.014   s/op
 j.e.b.chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.successiveRead      ss   24   0.093 - 0.002   s/op
@@ -43,7 +43,7 @@ j.e.b.mapdb.JMHMapDbTokyoCabinetReadBenchmark.randomRead                     ss 
 j.e.b.mapdb.JMHMapDbTokyoCabinetReadBenchmark.successiveRead                 ss   24   0.121 - 0.002   s/op
 j.e.b.mapdb.JMHMapDbTokyoCabinetWriteBenchmark.randomWrite                   ss   24   9.252 - 0.118   s/op
 j.e.b.mapdb.JMHMapDbTokyoCabinetWriteBenchmark.successiveWrite               ss   24  11.357 - 0.114   s/op
-</code></pre>
+```
 
 The same results in table form:
 <table>

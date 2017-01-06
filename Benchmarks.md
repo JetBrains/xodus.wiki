@@ -15,34 +15,34 @@ Currently, benchmark results are available for [Xodus stores](https://github.com
 
 ```
 Benchmark                                                                  Mode  Cnt   Score   Error  Units
-j.e.b.chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.randomRead          ss   24   0.536 - 0.014   s/op
-j.e.b.chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.successiveRead      ss   24   0.093 - 0.002   s/op
-j.e.b.chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.randomWrite        ss   24   0.807 - 0.033   s/op
-j.e.b.chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.successiveWrite    ss   24   0.705 - 0.054   s/op
-j.e.b.env.JMHEnvTokyoCabinetReadBenchmark.randomRead                         ss   24   2.200 - 0.018   s/op
-j.e.b.env.JMHEnvTokyoCabinetReadBenchmark.successiveRead                     ss   24   0.098 - 0.008   s/op
-j.e.b.env.JMHEnvTokyoCabinetWriteBenchmark.randomWrite                       ss   24   2.009 - 0.138   s/op
-j.e.b.env.JMHEnvTokyoCabinetWriteBenchmark.successiveWrite                   ss   24   0.542 - 0.025   s/op
-j.e.b.env.JMHEnvWithPrefixingTokyoCabinetReadBenchmark.randomRead            ss   24   1.151 - 0.014   s/op
-j.e.b.env.JMHEnvWithPrefixingTokyoCabinetReadBenchmark.successiveRead        ss   24   0.273 - 0.140   s/op
-j.e.b.env.JMHEnvWithPrefixingTokyoCabinetWriteBenchmark.randomWrite          ss   24   1.573 - 0.132   s/op
-j.e.b.env.JMHEnvWithPrefixingTokyoCabinetWriteBenchmark.successiveWrite      ss   24   0.670 - 0.165   s/op
-j.e.b.je.JMH_JETokyoCabinetReadBenchmark.randomRead                          ss   24   3.288 - 0.026   s/op
-j.e.b.je.JMH_JETokyoCabinetReadBenchmark.successiveRead                      ss   24   1.251 - 0.191   s/op
-j.e.b.je.JMH_JETokyoCabinetWriteBenchmark.randomWrite                        ss   24   5.831 - 0.129   s/op
-j.e.b.je.JMH_JETokyoCabinetWriteBenchmark.successiveWrite                    ss   24   3.458 - 0.180   s/op
-j.e.b.je.JMH_JEWithPrefixingTokyoCabinetReadBenchmark.randomRead             ss   24   3.493 - 0.076   s/op
-j.e.b.je.JMH_JEWithPrefixingTokyoCabinetReadBenchmark.successiveRead         ss   24   1.307 - 0.187   s/op
-j.e.b.je.JMH_JEWithPrefixingTokyoCabinetWriteBenchmark.randomWrite           ss   24   5.937 - 0.211   s/op
-j.e.b.je.JMH_JEWithPrefixingTokyoCabinetWriteBenchmark.successiveWrite       ss   24   3.416 - 0.218   s/op
-j.e.b.h2.JMH_MVStoreTokyoCabinetReadBenchmark.randomRead                     ss   24  13.140 - 0.099   s/op
-j.e.b.h2.JMH_MVStoreTokyoCabinetReadBenchmark.successiveRead                 ss   24   0.105 - 0.003   s/op
-j.e.b.h2.JMH_MVStoreTokyoCabinetWriteBenchmark.randomWrite                   ss   24   1.831 - 0.063   s/op
-j.e.b.h2.JMH_MVStoreTokyoCabinetWriteBenchmark.successiveWrite               ss   24   0.479 - 0.004   s/op
-j.e.b.mapdb.JMHMapDbTokyoCabinetReadBenchmark.randomRead                     ss   24   7.162 - 0.025   s/op
-j.e.b.mapdb.JMHMapDbTokyoCabinetReadBenchmark.successiveRead                 ss   24   0.121 - 0.002   s/op
-j.e.b.mapdb.JMHMapDbTokyoCabinetWriteBenchmark.randomWrite                   ss   24   9.252 - 0.118   s/op
-j.e.b.mapdb.JMHMapDbTokyoCabinetWriteBenchmark.successiveWrite               ss   24  11.357 - 0.114   s/op
+j.e.b.chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.randomRead          ss   24   0.536 ± 0.014   s/op
+j.e.b.chronicle.JMHChronicleMapTokyoCabinetReadBenchmark.successiveRead      ss   24   0.093 ± 0.002   s/op
+j.e.b.chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.randomWrite        ss   24   0.807 ± 0.033   s/op
+j.e.b.chronicle.JMHChronicleMapTokyoCabinetWriteBenchmark.successiveWrite    ss   24   0.705 ± 0.054   s/op
+j.e.b.env.JMHEnvTokyoCabinetReadBenchmark.randomRead                         ss   24   2.200 ± 0.018   s/op
+j.e.b.env.JMHEnvTokyoCabinetReadBenchmark.successiveRead                     ss   24   0.098 ± 0.008   s/op
+j.e.b.env.JMHEnvTokyoCabinetWriteBenchmark.randomWrite                       ss   24   2.009 ± 0.138   s/op
+j.e.b.env.JMHEnvTokyoCabinetWriteBenchmark.successiveWrite                   ss   24   0.542 ± 0.025   s/op
+j.e.b.env.JMHEnvWithPrefixingTokyoCabinetReadBenchmark.randomRead            ss   24   1.151 ± 0.014   s/op
+j.e.b.env.JMHEnvWithPrefixingTokyoCabinetReadBenchmark.successiveRead        ss   24   0.273 ± 0.140   s/op
+j.e.b.env.JMHEnvWithPrefixingTokyoCabinetWriteBenchmark.randomWrite          ss   24   1.573 ± 0.132   s/op
+j.e.b.env.JMHEnvWithPrefixingTokyoCabinetWriteBenchmark.successiveWrite      ss   24   0.670 ± 0.165   s/op
+j.e.b.je.JMH_JETokyoCabinetReadBenchmark.randomRead                          ss   24   3.288 ± 0.026   s/op
+j.e.b.je.JMH_JETokyoCabinetReadBenchmark.successiveRead                      ss   24   1.251 ± 0.191   s/op
+j.e.b.je.JMH_JETokyoCabinetWriteBenchmark.randomWrite                        ss   24   5.831 ± 0.129   s/op
+j.e.b.je.JMH_JETokyoCabinetWriteBenchmark.successiveWrite                    ss   24   3.458 ± 0.180   s/op
+j.e.b.je.JMH_JEWithPrefixingTokyoCabinetReadBenchmark.randomRead             ss   24   3.493 ± 0.076   s/op
+j.e.b.je.JMH_JEWithPrefixingTokyoCabinetReadBenchmark.successiveRead         ss   24   1.307 ± 0.187   s/op
+j.e.b.je.JMH_JEWithPrefixingTokyoCabinetWriteBenchmark.randomWrite           ss   24   5.937 ± 0.211   s/op
+j.e.b.je.JMH_JEWithPrefixingTokyoCabinetWriteBenchmark.successiveWrite       ss   24   3.416 ± 0.218   s/op
+j.e.b.h2.JMH_MVStoreTokyoCabinetReadBenchmark.randomRead                     ss   24  13.140 ± 0.099   s/op
+j.e.b.h2.JMH_MVStoreTokyoCabinetReadBenchmark.successiveRead                 ss   24   0.105 ± 0.003   s/op
+j.e.b.h2.JMH_MVStoreTokyoCabinetWriteBenchmark.randomWrite                   ss   24   1.831 ± 0.063   s/op
+j.e.b.h2.JMH_MVStoreTokyoCabinetWriteBenchmark.successiveWrite               ss   24   0.479 ± 0.004   s/op
+j.e.b.mapdb.JMHMapDbTokyoCabinetReadBenchmark.randomRead                     ss   24   7.162 ± 0.025   s/op
+j.e.b.mapdb.JMHMapDbTokyoCabinetReadBenchmark.successiveRead                 ss   24   0.121 ± 0.002   s/op
+j.e.b.mapdb.JMHMapDbTokyoCabinetWriteBenchmark.randomWrite                   ss   24   9.252 ± 0.118   s/op
+j.e.b.mapdb.JMHMapDbTokyoCabinetWriteBenchmark.successiveWrite               ss   24  11.357 ± 0.114   s/op
 ```
 
 The same results in table form:

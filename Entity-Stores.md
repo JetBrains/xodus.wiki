@@ -124,7 +124,7 @@ authModule.setLink("user", user);
 ```
 Iterating over all user's auth modules:
 ```java
-for (Entity authModule: user.getLinks("authModule)) {
+for (Entity authModule: user.getLinks("authModule")) {
     // read properties of authModule
 }
 ```
@@ -134,7 +134,7 @@ user.deleteLink("authModule", authModule);
 ```
 or delete all available auth modules:
 ```java
-user.deleteLinks("authModule);
+user.deleteLinks("authModule");
 ```
  
 ##Blobs

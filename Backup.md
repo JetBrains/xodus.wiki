@@ -1,6 +1,6 @@
 ## Full Backup
 
-Regardless of which API layer you use, in run-time you can take the full and consistent copy of the database as `tar.gzip` or `zip` archive file. The `Environment` and the `PersistentEntityStore` interfaces inherit [Backupable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/backup/Backupable.java). Any instance of `Backupable` can be backed up with one of the two overloaded utility methods [CompressBackupUtil.backup()](https://github.com/JetBrains/xodus/blob/master/compress/src/main/java/jetbrains/exodus/util/CompressBackupUtil.java#L38).
+Regardless of which API layer you use, in run-time you can take the full and consistent copy of the database as `tar.gzip` or `zip` archive file. The `Environment` and the `PersistentEntityStore` interfaces inherit [Backupable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/backup/Backupable.java). Any instance of `Backupable` can be backed up with one of the thee overloaded utility methods [CompressBackupUtil.backup()](https://github.com/JetBrains/xodus/blob/master/compress/src/main/java/jetbrains/exodus/util/CompressBackupUtil.java#L38).
 
 E.g., creating the new `tar.gz` backup of an `Environment` without name prefix in the "backups" subdirectory of the environment's location is like follows:
 ```java

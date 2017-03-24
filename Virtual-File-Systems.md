@@ -10,7 +10,7 @@ vfs.shutdown();
 env.close();
 ```
 
-##Files
+## Files
 
 In the following examples, we assume that all operations are performed inside a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) named `txn`. To create a [file](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/File.java):
 ```java
@@ -28,7 +28,7 @@ You can create a file with a unique auto-generated path and specified path prefi
 
 In addition to the path, any `File` gets a unique auto-generated [file descriptor](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/File.java#L84). This can be used further on a par with the path to identify the file.
 
-##Streams
+## Streams
 
 To access file contents, `VirtualFileSystem` lets you create an `InputStream` and `OutputStream` that are associated with the file.
 ```java
@@ -45,7 +45,7 @@ final OutputStream output = vfs.writeFile(txn, file, position);
 final OutputStream output = vfs.appendFile(txn, file);
 ```
 
-##Lucene Directory
+## Lucene Directory
 
 [ExodusDirectory](https://github.com/JetBrains/xodus/blob/master/lucene-directory/src/main/java/jetbrains/exodus/lucene/ExodusDirectory.java) is a good sample of using `VirtualFileSystem`. It implements `org.apache.lucene.store.Directory` and stores the contents of a full-text index that was created by [Apache Lucene](http://lucene.apache.org) in Xodus. See the [tests](https://github.com/JetBrains/xodus/tree/master/lucene-directory/src/test/java/jetbrains/exodus/lucene) to find out how `ExodusDirectory` can be used.
 

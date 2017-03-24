@@ -20,7 +20,7 @@ The **Entity Stores** layer is designed to access data as [entities](https://git
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Other Goodies](https://github.com/JetBrains/xodus/wiki/Entity-Stores#other-goodies)
 <br>[Sequences](https://github.com/JetBrains/xodus/wiki/Entity-Stores#sequences)
 
-##PersistentEntityStore
+## PersistentEntityStore
 
 To open or create an entity store, create an instance of [PersistentEntityStore](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java) with the help of the [PersistentEntityStores](https://github.com/JetBrains/xodus/blob/master/entity-store/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStores.java) utility class:
 ```java
@@ -34,7 +34,7 @@ Like [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/open
 
 When you are finished working with a `PersistentEntityStore`, call the `close()` method.
 
-##Transactions
+## Transactions
 
 [Entity store transactions](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) are quite similar to the `Environment` layer transactions. To manually start a transaction, use [beginTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L54):
 ```java
@@ -67,7 +67,7 @@ try {
 ```
 If you don't care for such spinning and don't want to control the results of `flush()` and `commit()`, you can use the [executeInTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L63), [executeInReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L74), [computeInTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L84) and [computeInReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L95) methods. 
 
-##Entities
+## Entities
 
 **Entities** can have properties and blobs, and can be linked. Each property, blob, or link is identified by its name. Although entity properties are expected to be `Comparable`, only Java primitive types, Strings, and [ComparableSet](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableSet.java) values can be used by default. Use the [PersistentEntityStore.registerCustomPropertyType()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L57) method to define your own property type.
 
@@ -85,7 +85,7 @@ The entity ID may be used as a part of URL or in any other way to load the entit
 final Entity user = txn.getEntity(id);
 ```
 
-##Properties
+## Properties
  
 Let's create a user with a specific `loginName`, `fullName`, `email` and `password`:
 ```java
@@ -99,7 +99,7 @@ user.setProperty("password", MessageDigestUtil.sha256(salt + password));
 ```
 The [MessageDigestUtil](https://github.com/JetBrains/xodus/blob/master/utils/src/main/java/jetbrains/exodus/core/crypto/MessageDigestUtil.java) class from the `utils` module is used to encrypt the password.
 
-##Links
+## Links
 
 The user management system should probably be able to save additional information about a user, including age, bio, and avatar. It's reasonable not to save this information directly in a _User_ entity, but to create a _UserProfile_ one and link it with the user:
 ```java
@@ -137,7 +137,7 @@ or delete all available auth modules:
 user.deleteLinks("authModule");
 ```
  
-##Blobs
+## Blobs
 
 Some properties cannot be expressed as Strings or primitive types, or their values are too large. For these cases, it is better to save large strings (like the biography of a user) in a blob string instead of a property. For raw binary data like images and media, use blobs:
 ```java
@@ -148,11 +148,11 @@ A blob string is similar to a property, but it cannot be used in [Search Queries
 
 The value of a blob can be set as `java.io.InputStream` or `java.io.File`. The second method is preferred when setting a blob from a file. To read a blob, use the `Entity.getBlob()` method. You are not required to and should not close the input stream that is returned by the method. Concurrent access to a single blob within a single transaction is not possible.  
 
-##Queries
+## Queries
 
 `StoreTransaction` contains a lot of methods to query, sort, and filter entities. All of them return an instance of [EntityIterable](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityIterable.java).
 
-####Iterating over All Entities of Specified Type
+#### Iterating over All Entities of Specified Type
 
 Let's iterate over all users and print their full names:
 ```java
@@ -163,7 +163,7 @@ for (Entity user: allUsers) {
 ```
 As you can see, `EntityIterable` is `Iterable<Entity>`.
 
-####EntityIterable
+#### EntityIterable
 
 `EntityIterate` lets you lazily iterate over entities. `EntityIterable` is valid only against a particular database snapshot, so finishing the transaction or moving it to the newest snapshot (`flush()`, `revert()`) breaks the iteration. If you need to flush the current transaction during an iteration over an `EntityIterable`, you have to manually load the entire entity iterable to a list and then iterate over the list. 
 
@@ -186,7 +186,7 @@ In addition to `size()` and `count()`, which always return an actual value (if n
 
 Use the `isEmpty()` method to check if an `EntityIterable` is empty. In most cases, it is faster than getting `size()`, and is returned immediately if the EntityIterable's result is cached.
 
-####EntityIterator
+#### EntityIterator
 
 [EntityIterator](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityIterator.java) is an iterator of `EntityIterable`. It is an `Iterator<Entity>`, but it also lets you enumerate entity IDs instead of entities using method `nextId()`. Getting only IDs provides better iteration performance.
 
@@ -202,7 +202,7 @@ boolean isEmptyIterable(final EntityIterable iterable) {
 }
 ```
 
-####Finding Entities by Property Value
+#### Finding Entities by Property Value
 
 To log in a user with the provided credentials (`loginName` and `password`), you must first find all of the users with the specified `loginName`:
 ```java
@@ -231,7 +231,7 @@ final EntityIterable little15Profiles = txn.find("UserProfile", "age", 15);
 ```
 Please note that search by string property values is _case-insensitive_.
 
-####Searching in Range of Property Values
+#### Searching in Range of Property Values
 
 To search for user profiles of users whose age is in the range of [17-23], inclusively:
 ```java
@@ -244,7 +244,7 @@ final EntityIterable userWithFullNameStartingWith_a = txn.findStartingWith("User
 ```
 Please note that search by string property values is _case-insensitive_.
 
-####Traversing Links
+#### Traversing Links
 
 One method for traversing links is already mentioned above: [Entity.getLinks()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Entity.java#L359). It is considered as a query because it returns an `EntityIterable`. It lets you iterate over outgoing links of an entity with a specified name.
  
@@ -255,7 +255,7 @@ final EntityIterator ldapUsersIt = ldapUsers.iterator();
 return ldapUsersIt.hasNext() ? ldapUsersIt.next() : null; 
 ```
 
-####Select and SelectMany
+#### Select and SelectMany
 
 To search for users whose age is in the range of [17-23], inclusively:
 ```java
@@ -270,7 +270,7 @@ final EntityIterable studentAuthModules = students.selectManyDistinct("authModul
 ```
 Use the `selectDistinct` operation if the corresponding link is single, meaning that it is set using the `setLink()` method. If the link is multiple, meaning thatit is set using the `addLink()` method, use `selectManyDistinct`. Results of both the `selectDistinct` and `selectManyDistinct` operations never contain duplicate entities. In addition, the result of `selectManyDistinct` can contain `null`. For example, if there is a user with no auth module.
     
-####Binary operations
+#### Binary operations
 
 There are four binary operations that are defined for `EntityIterable`: _intersect()_, _union()_, _minus()_ and _concat()_. For all of them, the instance is a left operand, and the parameter is a right operand.
 
@@ -290,7 +290,7 @@ There is no suitable sample for the `concat()` operation, it just concatenates r
 
 The result of a binary operation (`EntityIterable`) itself can be an operand of a binary operation. You can use these results to construct a query tree of an arbitrary height.
 
-####Searching for Entities Having Property, Link, Blob
+#### Searching for Entities Having Property, Link, Blob
 
 The `StoreTransaction.findWithProp` method returns entities of a specified type that have a property with the specified name. There are also methods `StoreTransaction.findWithBlob` and `StoreTransaction.findWithLink`.
 
@@ -312,7 +312,7 @@ To get users with auth modules:
 final EntityIterable usersWithAuthModules = txn.findWithLink("User", "authModule");
 ```
 
-####Sorting
+#### Sorting
 
 To sort all users by `login` property:
 ```java
@@ -336,6 +336,6 @@ You can implement custom sorting algorithms with `EntityIterable.reverse()`. Wra
 
 
 
-##Sequences
+## Sequences
 
 [Sequences](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/Sequence.java) let you  get unique successive non-negative long IDs. Sequences are named. You can request a sequence by name with the `StoreTransaction.getSequence()` method. Sequences are persistent, which means that _any_ flushed or committed transaction saves all dirty (modified) sequences which were requested by transactions created against the current `EntityStore`.

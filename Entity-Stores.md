@@ -6,7 +6,7 @@ The **Entity Stores** layer is designed to access data as [entities](https://git
 <br>[Properties](https://github.com/JetBrains/xodus/wiki/Entity-Stores#properties)
 <br>[Links](https://github.com/JetBrains/xodus/wiki/Entity-Stores#links)
 <br>[Blobs](https://github.com/JetBrains/xodus/wiki/Entity-Stores#blobs)
-<br>[Search Queries](https://github.com/JetBrains/xodus/wiki/Entity-Stores#search-queries)
+<br>[Queries](https://github.com/JetBrains/xodus/wiki/Entity-Stores#queries)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Iterating over All Entities of Specified Type](https://github.com/JetBrains/xodus/wiki/Entity-Stores#iterating-over-all-entities-of-specified-type)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[EntityIterable](https://github.com/JetBrains/xodus/wiki/Entity-Stores#entityiterable)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[EntityIterator](https://github.com/JetBrains/xodus/wiki/Entity-Stores#entityiterator)

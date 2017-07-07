@@ -15,7 +15,7 @@ The **Entity Stores** layer is designed to access data as [entities](https://git
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Traversing Links](https://github.com/JetBrains/xodus/wiki/Entity-Stores#traversing-links)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[SelectDistinct and SelectManyDistinct](https://github.com/JetBrains/xodus/wiki/Entity-Stores#selectdistinct-and-selectmanydistinct)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Binary Operations](https://github.com/JetBrains/xodus/wiki/Entity-Stores#binary-operations)
-<br>&nbsp;&nbsp;&nbsp;&nbsp;[Searching for Entities Having Property, Link, Blob](https://github.com/JetBrains/xodus/wiki/Entity-Stores#searching-for-entities-having-property-link=blob)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Searching for Entities Having Property, Link, Blob](https://github.com/JetBrains/xodus/wiki/Entity-Stores#searching-for-entities-having-property-link-blob)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Sorting](https://github.com/JetBrains/xodus/wiki/Entity-Stores#sorting)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Other Goodies](https://github.com/JetBrains/xodus/wiki/Entity-Stores#other-goodies)
 <br>[Sequences](https://github.com/JetBrains/xodus/wiki/Entity-Stores#sequences)
@@ -202,7 +202,7 @@ boolean isEmptyIterable(final EntityIterable iterable) {
 }
 ```
 
-#### Finding Entities by Property Value
+#### Searching by Property Value
 
 To log in a user with the provided credentials (`loginName` and `password`), you must first find all of the users with the specified `loginName`:
 ```java
@@ -255,7 +255,7 @@ final EntityIterator ldapUsersIt = ldapUsers.iterator();
 return ldapUsersIt.hasNext() ? ldapUsersIt.next() : null; 
 ```
 
-#### Select and SelectMany
+#### SelectDistinct and SelectManyDistinct
 
 To search for users whose age is in the range of [17-23], inclusively:
 ```java

@@ -14,7 +14,7 @@ In short, [Environment](https://github.com/JetBrains/xodus/blob/master/openAPI/s
 <br>[Cursors](https://github.com/JetBrains/xodus/wiki/Environments#cursors)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Traversing key/value Pairs](https://github.com/JetBrains/xodus/wiki/Environments#traversing-keyvalue-pairs)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Navigating to Keys and Values](https://github.com/JetBrains/xodus/wiki/Environments#navigating-to-keys-and-values)
-<br>&nbsp;&nbsp;&nbsp;&nbsp;[Deleting key/value Pair](https://github.com/JetBrains/xodus/wiki/Environments#deleting-keyvalue-pair)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;[Deleting key/value Pairs](https://github.com/JetBrains/xodus/wiki/Environments#deleting-keyvalue-pairs)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;[Range Search](https://github.com/JetBrains/xodus/wiki/Environments#range-search)
 
 ## Data Environments

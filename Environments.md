@@ -260,7 +260,7 @@ try (Cursor cursor = store.openCursor(txn)) {
 #### Range Search
 
 Cursors let you navigate to the nearest key or key/value pair which is equal to or greater than specified one. For this, use the following methods:
-- [getSearchKeyRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L189)<br>
+- [getSearchKeyRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L191)<br>
   Moves the cursor to the first pair in the store whose key is equal to or greater than the specified key. It returns a not-null value if it succeeds or null if nothing is found.  
-- [getSearchBothRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L220)<br>
+- [getSearchBothRange()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Cursor.java#L222)<br>
   Moves the cursor to the first pair in the store whose key matches the specified key and whose value is equal to or greater than the specified value. If the store supports duplicate keys, then on matching the key, the cursor is moved to the duplicate pair with the smallest value that is equal to or greater than the specified value. Like the `getSearchKeyRange()` method, it returns not-null value if it succeeds or null if nothing is found.

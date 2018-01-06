@@ -4,7 +4,7 @@ final Environment env = Environments.newInstance("/home/me/.myAppData");
 final VirtualFileSystem vfs = new VirtualFileSystem(env);
 ```
 
-Any `VirtualFileSystem` operation requires a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) instance. An application working with `VirtualFileSystem` should [shutdown()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L590) it before closing the underlying `Environment`:
+Any `VirtualFileSystem` operation requires a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) instance. An application working with `VirtualFileSystem` should [shutdown()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L591) it before closing the underlying `Environment`:
 ```java
 vfs.shutdown();
 env.close();
@@ -24,7 +24,7 @@ final File file = vfs.openFile(txn, "myFile", true);
 ```
 The Boolean parameter `true` lets you create the file if it does not exist in the file system.
 
-You can create a file with a unique auto-generated path and specified path prefix with [createUniqueFile()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L237).
+You can create a file with a unique auto-generated path and specified path prefix with [createUniqueFile()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L245).
 
 In addition to the path, any `File` gets a unique auto-generated [file descriptor](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/File.java#L84). This can be used further on a par with the path to identify the file.
 

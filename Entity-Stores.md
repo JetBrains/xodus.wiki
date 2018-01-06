@@ -30,17 +30,17 @@ PersistentEntityStore entityStore = PersistentEntityStores.newInstance("/home/me
 
 `PersistentEntityStore` has different methods to create an instance of a `PersistentEntityStore`. In addition to the underlying `Environment`, you can specify the [BlobValut](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/BlobVault.java) and [PersistentEntityStoreConfig](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java). `BlobVault` is a base class that describes an interface to binary large objects (BLOBs) that are used internally by the implementation of a `PersistentEntityStore`. If you don't specify a `BlobVault` when you create a `PersistentEntityStore`, an instance of the [FileSystemBlobVault](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/FileSystemBlobVault.java) class is used. If you don't specify the `PersistentEntityStoreConfig` when you create a `PersistentEntityStore`, [PersistentEntityStoreConfig.DEFAULT](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStoreConfig.java#L58) is used.
 
-Like [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java), `PersistentEntityStore` is always aware of the transaction that is started in the current thread. The [getCurrentTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L71) method returns the transaction that is started in the current thread or null if there is no such transaction.
+Like [ContextualEnvironment](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/ContextualEnvironment.java), `PersistentEntityStore` is always aware of the transaction that is started in the current thread. The [getCurrentTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L84) method returns the transaction that is started in the current thread or null if there is no such transaction.
 
 When you are finished working with a `PersistentEntityStore`, call the `close()` method.
 
 ## Transactions
 
-[Entity store transactions](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) are quite similar to the `Environment` layer transactions. To manually start a transaction, use [beginTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L54):
+[Entity store transactions](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/StoreTransaction.java) are quite similar to the `Environment` layer transactions. To manually start a transaction, use [beginTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L56):
 ```java
 final StoreTransaction txn = store.beginTransaction(); 
 ```
-or [beginReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L64):
+or [beginReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/EntityStore.java#L67):
 ```java
 final StoreTransaction txn = store.beginReadonlyTransaction();
 ```
@@ -65,11 +65,16 @@ try {
     }
 }
 ```
-If you don't care for such spinning and don't want to control the results of `flush()` and `commit()`, you can use the [executeInTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L63), [executeInReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L74), [computeInTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L84) and [computeInReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L95) methods. 
+If you don't care for such spinning and don't want to control the results of `flush()` and `commit()`, you can use the
+[executeInTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L63),
+[executeInExclusiveTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L73),
+[executeInReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L84),
+[computeInTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L94) and
+[computeInReadonlyTransaction()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L104) methods. 
 
 ## Entities
 
-**Entities** can have properties and blobs, and can be linked. Each property, blob, or link is identified by its name. Although entity properties are expected to be `Comparable`, only Java primitive types, Strings, and [ComparableSet](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableSet.java) values can be used by default. Use the [PersistentEntityStore.registerCustomPropertyType()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L57) method to define your own property type.
+**Entities** can have properties and blobs, and can be linked. Each property, blob, or link is identified by its name. Although entity properties are expected to be `Comparable`, only Java primitive types, Strings, and [ComparableSet](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/bindings/ComparableSet.java) values can be used by default. Use the [PersistentEntityStore.registerCustomPropertyType()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/entitystore/PersistentEntityStore.java#L136) method to define your own property type.
 
 Imagine that your application must include a user management system. All further samples imply that you have accessible `StoreTransaction txn`. Let's create a new user:
 ```java

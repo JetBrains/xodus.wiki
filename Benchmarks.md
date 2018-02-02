@@ -1,3 +1,5 @@
+# <img src="https://raw.githubusercontent.com/wiki/jetbrains/xodus/xodus.png" width=160>
+
 [JMH Gradle Plugin](https://github.com/melix/jmh-gradle-plugin) is used to build and run benchmarks. Benchmark results are obtained on a PC running under Windows 7 with Intel(R) Core(TM) i7-3770 3.4 GHz CPU and 64-bit OpenJDK build 1.8.0_131-1-ojdkbuild-b11 with the following parameters: `-Xms1g -Xmx1g`. To get results in your environment, run in the project root directory:
 
     ./gradlew clean jar jmh

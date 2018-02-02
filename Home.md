@@ -1,3 +1,5 @@
+# <img src="https://raw.githubusercontent.com/wiki/jetbrains/xodus/xodus.png" width=160>
+
 Welcome to JetBrains Xodus. These pages provide a brief introduction to Xodus concepts and features.
 
 Xodus is licensed under the [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).

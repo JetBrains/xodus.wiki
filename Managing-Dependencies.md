@@ -1,3 +1,5 @@
+# <img src="https://raw.githubusercontent.com/wiki/jetbrains/xodus/xodus.png" width=160>
+
 Your project can use different Xodus API layers and can consist of API and implementation parts (subprojects, modules). Different parts of the project require different Xodus dependencies. Xodus artifacts are published to [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Corg.jetbrains.xodus). The latest version is `1.1.0`. Besides that, SNAPSHOT artifacts are regularly published to the [Sonatype snapshots repository](https://oss.sonatype.org/content/repositories/snapshots/org/jetbrains/xodus).
 
 If your project consists of an API and implementation parts, you probably want to define different dependencies for each. If you use [Environments](https://github.com/JetBrains/xodus/wiki/Environments) or [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores), it is enough to make the API part of your project dependent on the `xodus-openAPI` artifacts:

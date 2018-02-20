@@ -3,5 +3,6 @@
 <br>[Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores)
 <br>[Virtual File Systems](https://github.com/JetBrains/xodus/wiki/Virtual-File-Systems)
 <br><br>[Backup](https://github.com/JetBrains/xodus/wiki/Backup)([full](https://github.com/JetBrains/xodus/wiki/Backup#full-backup), [incremental](https://github.com/JetBrains/xodus/wiki/Backup#incremental-backup))
+<br><br>[Database Encryption](https://github.com/JetBrains/xodus/wiki/Database-Encryption)
 <br><br>[Managing Dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies)
 <br>[Benchmarks](https://github.com/JetBrains/xodus/wiki/Benchmarks)

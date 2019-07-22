@@ -30,7 +30,7 @@ With append-only modifications, modified data records become outdated and are no
 
 ## Performance
 
-[The main production instance of JetBrains YouTrack](http://youtrack.jetbrains.com) contains a database of issues that span more than 10 years. The total number of issues exceeds one million; physical database size exceeds 100 GB. YouTrack runs on a moderate 8-CPU server with a Java heap of 24 GB. Xodus provides outstanding performance due to very compact data storing, lock-free reads, lock-free optimistic writes, and intelligent lock-free caching. Xodus is a highly concurrent database since it has zero contention of read operations even if there are parallel write operations.
+[The main production instance of JetBrains YouTrack](http://youtrack.jetbrains.com) contains a database of issues that span more than 10 years. The total number of issues exceeds one million; physical database size exceeds 400 GB. YouTrack runs on a moderate 16-CPU server with a Java heap of 54 GB. Xodus provides outstanding performance due to very compact data storing, lock-free reads, lock-free optimistic writes, and intelligent lock-free caching. Xodus is a highly concurrent database since it has zero contention of read operations even if there are parallel write operations.
 
 ## Getting started
 

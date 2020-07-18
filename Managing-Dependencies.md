@@ -4,11 +4,11 @@ Xodus artifacts are published to [Maven Central](https://search.maven.org/search
 
 Your project can use different Xodus API layers and can consist of API and implementation parts (subprojects, modules). Different parts of the project require different Xodus dependencies. If your project consists of an API and implementation parts, you probably want to define different dependencies for each.
 
-[API](https://github.com/JetBrains/xodus/wiki#api)
-<br/>[Environments](https://github.com/JetBrains/xodus/wiki#environments)
-<br/>[Entity Stores](https://github.com/JetBrains/xodus/wiki#entity-stores)
-<br/>[VFS](https://github.com/JetBrains/xodus/wiki#performance)
-<br/>[Database Encryption](https://github.com/JetBrains/xodus/wiki#database-encryption)
+[API](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies#api)
+<br/>[Environments](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies#environments)
+<br/>[Entity Stores](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies#entity-stores)
+<br/>[VFS](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies#vfs)
+<br/>[Database Encryption](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies#database-encryption)
 
 ## API
 

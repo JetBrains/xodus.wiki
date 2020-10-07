@@ -57,12 +57,12 @@ To use `ExodusDirectory` in your application, define a dependency on the `xodus-
 <dependency>
     <groupId>org.jetbrains.xodus</groupId>
     <artifactId>xodus-lucene-directory</artifactId>
-    <version>1.0.0</version>
+    <version>1.3.232</version>
 </dependency>
 ```
 ```groovy
 // in Gradle project
 dependencies {
-    compile 'org.jetbrains.xodus:xodus-lucene-directory:1.0.0'
+    compile 'org.jetbrains.xodus:xodus-lucene-directory:1.3.232'
 }
 ```

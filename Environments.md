@@ -21,7 +21,7 @@ In short, [Environment](https://github.com/JetBrains/xodus/blob/master/openAPI/s
 
 ## Data Environments
 
-To open an Environment, create an instance of `Environment` with the help of the [Environments](https://github.com/JetBrains/xodus/blob/master/environment/src/main/java/jetbrains/exodus/env/Environments.java) utility class.
+To open an Environment, create an instance of `Environment` with the help of the [Environments](https://github.com/JetBrains/xodus/blob/master/environment/src/main/kotlin/jetbrains/exodus/env/Environments.kt) utility class.
 ```java
 Environment env = Environments.newInstance("/home/me/.myAppData");
 ```

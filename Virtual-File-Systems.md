@@ -6,7 +6,7 @@ final Environment env = Environments.newInstance("/home/me/.myAppData");
 final VirtualFileSystem vfs = new VirtualFileSystem(env);
 ```
 
-Any `VirtualFileSystem` operation requires a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) instance. An application working with `VirtualFileSystem` should [shutdown()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L591) it before closing the underlying `Environment`:
+Any `VirtualFileSystem` operation requires a [Transaction](https://github.com/JetBrains/xodus/blob/master/openAPI/src/main/java/jetbrains/exodus/env/Transaction.java) instance. An application working with `VirtualFileSystem` should [shutdown()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L596) it before closing the underlying `Environment`:
 ```java
 vfs.shutdown();
 env.close();
@@ -26,7 +26,7 @@ final File file = vfs.openFile(txn, "myFile", true);
 ```
 The Boolean parameter `true` lets you create the file if it does not exist in the file system.
 
-You can create a file with a unique auto-generated path and specified path prefix with [createUniqueFile()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L245).
+You can create a file with a unique auto-generated path and specified path prefix with [createUniqueFile()](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/VirtualFileSystem.java#L230).
 
 In addition to the path, any `File` gets a unique auto-generated [file descriptor](https://github.com/JetBrains/xodus/blob/master/vfs/src/main/java/jetbrains/exodus/vfs/File.java#L84). This can be used further on a par with the path to identify the file.
 
@@ -49,7 +49,7 @@ final OutputStream output = vfs.appendFile(txn, file);
 
 ## Lucene Directory
 
-[ExodusDirectory](https://github.com/JetBrains/xodus/blob/master/lucene-directory/src/main/java/jetbrains/exodus/lucene/ExodusDirectory.java) is a good sample of using `VirtualFileSystem`. It implements `org.apache.lucene.store.Directory` and stores the contents of a full-text index that was created by [Apache Lucene](http://lucene.apache.org) in Xodus. See the [tests](https://github.com/JetBrains/xodus/tree/master/lucene-directory/src/test/java/jetbrains/exodus/lucene) to find out how `ExodusDirectory` can be used.
+[ExodusDirectory](https://github.com/JetBrains/xodus/blob/master/lucene-directory/src/main/kotlin/jetbrains/exodus/lucene/ExodusDirectory.kt) is a good sample of using `VirtualFileSystem`. It implements `org.apache.lucene.store.Directory` and stores the contents of a full-text index that was created by [Apache Lucene](http://lucene.apache.org) in Xodus. See the [tests](https://github.com/JetBrains/xodus/tree/master/lucene-directory/src/test/kotlin/jetbrains/exodus/lucene) to find out how `ExodusDirectory` can be used.
 
 To use `ExodusDirectory` in your application, define a dependency on the `xodus-lucene-directory` artifacts:
 ```xml

@@ -184,7 +184,7 @@ Use the [delete()](https://github.com/JetBrains/xodus/blob/master/openAPI/src/ma
 
 #### ContextualStore
 
-ContextualStore is a `Store` created by a `ContextualEnvironment`. Just like `ContextualEnvironment`, it is aware of the [transaction](https://github.com/JetBrains/xodus/wiki/Environments#cursors) that is started in the current thread. `ContextualStore` overloads all `Store`'s methods with the methods that don't accept a transaction instance.
+ContextualStore is a `Store` created by a `ContextualEnvironment`. Just like `ContextualEnvironment`, it is aware of the [transaction](https://github.com/JetBrains/xodus/wiki/Environments#transactions) that is started in the current thread. `ContextualStore` overloads all `Store`'s methods with the methods that don't accept a transaction instance.
 ```java
 final ContextualEnvironment env = Environments.newContextualInstance("/home/me/.myAppData");
 final ContextualStore store = env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES);

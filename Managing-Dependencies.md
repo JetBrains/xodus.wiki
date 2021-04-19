@@ -1,6 +1,6 @@
 # <img src="https://raw.githubusercontent.com/wiki/jetbrains/xodus/xodus.png" width=160>
 
-Xodus artifacts are published to [Maven Central](https://search.maven.org/search?q=org.jetbrains.xodus%20-dnq%20-time). The latest version is `1.3.232`. Besides that, daily builds are published to [Bintray Repository](https://jetbrains.bintray.com/xodus).
+Xodus artifacts are published to [Maven Central](https://search.maven.org/search?q=org.jetbrains.xodus%20-dnq%20-time). The latest version is `1.3.232`. Besides that, daily builds are published to [Space Repository](https://packages.jetbrains.team/maven/p/xodus/xodus-daily).
 
 Your project can use different Xodus API layers and can consist of API and implementation parts (subprojects, modules). Different parts of the project require different Xodus dependencies. If your project consists of an API and implementation parts, you probably want to define different dependencies for each.
 

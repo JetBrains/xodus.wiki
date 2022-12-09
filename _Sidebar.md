@@ -6,3 +6,4 @@
 <br><br>[Database Encryption](https://github.com/JetBrains/xodus/wiki/Database-Encryption)
 <br><br>[Managing Dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies)
 <br>[Benchmarks](https://github.com/JetBrains/xodus/wiki/Benchmarks)
+<br>[Roadmap](https://github.com/JetBrains/xodus/wiki/Roadmap)

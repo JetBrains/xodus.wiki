@@ -31,3 +31,6 @@ Below, you can find a list of features which we are considering implementing in 
 
 1. Implementation of Raft protocol https://youtrack.jetbrains.com/issue/XD-897/Replication-of-database-state-using-Raft-protocol
 2. Integration of Jepsen tests https://youtrack.jetbrains.com/issue/XD-898/Integration-of-the-Jepsen-tests
+
+### Misc
+ 1. Implementation of EntityVeiws to map presentation of data in database https://youtrack.jetbrains.com/issue/XD-899/EnittyViews-to-support-generation-of-user-reports

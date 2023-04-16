@@ -8,7 +8,9 @@ In a distributed transaction system, three types of dependencies can lead to ano
 3. **Write-read (WR)** dependencies: When a transaction modifies a data item that has been or will be read by another transaction. This can cause the _write skew_ anomaly.
 
 ### Operations Map (OM) data structure:
-   1. The OM is an in-memory data structure that contains a map with the hash codes of keys, a list of operations sorted by timestamps, and the timestamp of the newest transaction that read each key.
+   1. The OM is an in-memory data structure that contains a map with the hash codes of keys, a list of operations sorted by timestamps, and the timestamp 
+   of the newest transaction that reads each key. Read-only transactions do not update the read timestamp because they do not suffer from the presence of 
+   WR dependencies. 
    2. OM is consulted by the write transactions when determining whether to proceed with modifications or to roll back due to WR dependencies.
 
 ### Protocol Details
@@ -47,3 +49,7 @@ preventing anomalies caused by RW dependencies.
    * WR Dependencies: By consulting the Operations Map (OM) and checking the timestamp of the last read transaction for the key being modified, the protocol prevents WR anomalies while balancing liveness and the number of rollbacks in the system.
 
 Given the protocol's design, it effectively addresses the primary sources of transaction anomalies.
+
+### Notes
+1. Because of the approach used to resolve RW dependencies, the protocol can not strictly be claimed as one that provides serializable isolation. This is because given a set of execution of read and write transactions. There could be situations when those executions can not be presented as such that could be executed in a single thread by some order. On another side, this protocol lacks any known transaction anomalies. So this protocol's isolation level lies between a snapshot and serializable isolation levels.
+2. We need to write a TLA+ presentation of this protocol and test it on typical properties such as liveness, safety and durability. https://youtrack.jetbrains.com/issue/XD-931/Test-protocol-of-distributed-transactions-using-TLA   

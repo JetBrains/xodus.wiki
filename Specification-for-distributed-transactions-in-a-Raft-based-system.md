@@ -1,3 +1,4 @@
+## (WORK IN PROGRESS...)
 ### System Overview 
 This protocol addresses the management of distributed transactions in a Raft-based system. The system's state is replicated using the Raft consensus algorithm, ensuring data consistency and fault tolerance. Write transactions are only possible on the leader node, while read-only transactions can occur on any node. This specification considers situations when data are stored in a single key-value map. But all use cases can be extended to situations when several key-value maps are handled. In the context of Xodus key-value map represents a single _store_ instance.
 

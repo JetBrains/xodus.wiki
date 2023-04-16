@@ -52,4 +52,4 @@ Given the protocol's design, it effectively addresses the primary sources of tra
 
 ### Notes
 1. Because of the approach used to resolve RW dependencies, the protocol can not strictly be claimed as one that provides serializable isolation. This is because given a set of execution of read and write transactions. There could be situations when those executions can not be presented as such that could be executed in a single thread by some order. On another side, this protocol lacks any known transaction anomalies. So this protocol's isolation level lies between a snapshot and serializable isolation levels.
-2. We need to write a TLA+ presentation of this protocol and test it on typical properties such as liveness, safety and durability. https://youtrack.jetbrains.com/issue/XD-931/Test-protocol-of-distributed-transactions-using-TLA   
+2. We need to write a TLA+ presentation of this protocol and test it on typical properties such as liveness, safety and fairness. https://youtrack.jetbrains.com/issue/XD-931/Test-protocol-of-distributed-transactions-using-TLA   

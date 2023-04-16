@@ -23,7 +23,7 @@ In a distributed transaction system, three types of dependencies can lead to ano
    a consistent view of the data, preventing anomalies resulting from RW dependencies.
 3. Handling Write-Write (WW) Dependencies:
    * Changes made by concurrent write transactions are applied in the order of their timestamps. This order is ensured by applying operations from OM to 
-   the key-value map upon transaction commit. 
+   the key-value map for committed transactions in order of operations timestamps in a background thread. 
    * This ordering ensures that WW conflicts are resolved without the need for rollbacks, maintaining data consistency and serializability.
 4. Handling Write-Read (WR) Dependencies:
    * Write transactions consult the Operations Map (OM) to check if their timestamp is greater than the timestamp of the last read transaction for the 

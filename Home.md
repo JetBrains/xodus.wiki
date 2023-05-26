@@ -65,6 +65,16 @@ import jetbrains.exodus.entitystore.*;
 PersistentEntityStore entityStore = PersistentEntityStores.newInstance("/path/to/your/database");
 ```
 
+or
+
+```java
+import jetbrains.exodus.entitystore.*;
+
+PersistentEntityStore entityStore = PersistentEntityStores.newInstance(environment);
+```
+
+The first variant creates and closes `Environment` automatically.  
+
 To close the `PersistentEntityStore`:
 
 ```java

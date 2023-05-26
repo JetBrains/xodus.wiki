@@ -1,80 +1,117 @@
 # <img src="https://raw.githubusercontent.com/wiki/jetbrains/xodus/xodus.png" width=160>
 
-Welcome to JetBrains Xodus. These pages provide a brief introduction to Xodus concepts and features.
+Welcome to JetBrains Xodus, a high-performance, embedded database designed to simplify your project's data storage needs. This guide introduces Xodus, highlighting its unique features and demonstrating why it is the perfect choice for developers starting a new project.
 
 Xodus is licensed under the [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
 
-[Overview](https://github.com/JetBrains/xodus/wiki#overview)
-<br/>[Snapshot Isolation](https://github.com/JetBrains/xodus/wiki#snapshot-isolation)
-<br/>[Garbage Collector](https://github.com/JetBrains/xodus/wiki#garbage-collector)
-<br/>[Performance](https://github.com/JetBrains/xodus/wiki#performance)
-<br/>[Getting Started](https://github.com/JetBrains/xodus/wiki#getting-started)
+- [Overview](https://github.com/JetBrains/xodus/wiki#overview)
+- [Snapshot Isolation](https://github.com/JetBrains/xodus/wiki#snapshot-isolation)
+- [Garbage Collector](https://github.com/JetBrains/xodus/wiki#garbage-collector)
+- [Performance](https://github.com/JetBrains/xodus/wiki#performance)
+- [Getting Started](https://github.com/JetBrains/xodus/wiki#getting-started)
 
 ## Overview
 
-Xodus is a transactional schema-less embedded high-performance database that is written in Java. It is currently used in several server-side products at JetBrains, including [YouTrack](http://www.jetbrains.com/youtrack).
-* Xodus is written in pure Java and will run on any platform that is able to run a Java virtual machine.
-* Xodus transactions have a full set of properties that guarantee reliability: atomicity, consistency, isolation, and durability. As such, Xodus is a general-purpose database that can be used in traditional database applications with high requirements for consistency and isolation.
-* On the other hand, Xodus is schema-less. This characteristic makes it different from traditional database applications that require a schema. Xodus helps agile development teams avoid hassles such as migrations and schema refactorings. This makes it easier for developers when applications are required to be compatible with different versions of the database.
-* An embedded database runs inside your application. Its main features are zero deployment and zero administration. It does not require a dedicated server to store and access data. Applications that use Xodus do not require overhead to, for example, establish connections with a database server and parse SQL.
+Xodus is a perfect fit for developers seeking an embedded database that can be used without the complexity inherent in the relational database model. Its flexibility and versatility are its defining strengths. You can use Xodus as a transactional key-value store that provides high performance, or opt for its object-oriented data model for more complex structures. This dual nature of Xodus is achieved through a layered architecture that supports both a transactional key-value storage (Environments) and a set of typed entities with named properties and relations (Entity Stores).
+
+The primary use case for Xodus is as a part of JetBrains YouTrack project, where it performs as a general-purpose database. Its data model closely aligns with object-oriented programming, making it highly efficient for developers to manipulate database code.
+
+On top of these features, Xodus is open-source and backed by an active community and responsive developer team. Its development is guided by an innovative [roadmap](https://github.com/JetBrains/xodus/wiki/Roadmap) and there's a dedicated [chat](https://xodus.zulipchat.com/) where developers can interact with the Xodus team.
+
+Compared to similar databases like SQLite and MongoDB, Xodus stands out due to its append-only storage mechanism, reducing the random IO overhead caused by in-place updates. It also offers a snapshot isolation level by default, free from write skew anomaly. Unlike MongoDB, Xodus can be used in an embedded mode, providing a seamless experience for developers.
+
+So, are you ready to dive into Xodus? Let's begin!
 
 ## Snapshot Isolation
 
-Xodus supports only one isolation level, [_snapshot isolation_](http://en.wikipedia.org/wiki/Snapshot_isolation). It doesn't allow dirty reads, read-committed, repeatable-read, or serializable isolation. In a transaction, snapshot isolation guarantees that all reads see a consistent snapshot of the whole database.
-
-Snapshot isolation follows from the [log-structured](http://en.wikipedia.org/wiki/Log-structured_file_system) design of Xodus. In log-structured databases, all changes are written sequentially to a log. In Xodus, this log is an infinite sequence of .xd files. Any data that is stored in the log is never modified. Each change is appended to the log, thereby creating a new version of the data. A committed transaction creates a new snapshot (version) of the database, and any new transaction created right after a commit holds (references) this snapshot. Thus, any Xodus database can be represented as a persistent functional data structure which naturally provides lock-free multi-version concurrency control ([MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)).
+Xodus operates exclusively on the [_snapshot isolation_](http://en.wikipedia.org/wiki/Snapshot_isolation) level, guaranteeing a consistent snapshot of the entire database for all reads within a transaction. Unlike other databases which provide multiple isolation levels leading to potential data inconsistencies, Xodus maintains the integrity of your data. This unique feature stems from Xodus's [log-structured](http://en.wikipedia.org/wiki/Log-structured_file_system) design, where all modifications are sequentially written to a log. This log, a series of .xd files, serves as an immutable record store of your data. Each committed transaction creates a new snapshot (version) of the database, enabling subsequent transactions to reference this snapshot. This design effectively transforms your Xodus database into a persistent functional data structure providing multi-version concurrency control ([MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)).
 
 ## Garbage Collector
 
-With append-only modifications, modified data records become outdated and are no longer used. As such records are nothing but garbage, the database should compact itself to maintain suitable physical size. In Xodus, you don't need to worry about that, since it collects garbage in the background. In most cases, garbage collection (GC) works seamlessly with the default settings in a single background thread. GC tries to balance the need to minimize database size and the need to affect user transactions as little as possible. In some cases, GC can be tweaked with a set of additional properties.
+As Xodus operates on an append-only basis, outdated data records can accumulate over time. These records, no longer in use, are effectively garbage and need to be cleaned up to maintain the physical size of your database. With Xodus, you don't need to fret over this, as it handles garbage collection (GC) in the background automatically. By default, GC operates on a single background thread, balancing the need to minimize database size and ensuring minimal impact on user transactions. In certain cases, you can further optimize GC with a range of additional properties.
 
 ## Performance
 
-[The main production instance of JetBrains YouTrack](https://youtrack.jetbrains.com) contains a database of issues that span more than 10 years. The total number of issues exceeds 2 million; physical database size exceeds 400 GB. YouTrack runs on a moderate 16-CPU server with a Java heap of 54 GB. Xodus provides outstanding performance due to very compact data storing, lock-free reads, lock-free optimistic writes, and intelligent lock-free caching. Xodus is a highly concurrent database since it has zero contention of read operations even if there are parallel write operations.
+One of the best proofs of Xodus's performance is the production instance of JetBrains' YouTrack, which boasts a database spanning over a decade and housing more than 2 million issues. With a physical database size exceeding 400 GB, Xodus manages to offer outstanding performance on a moderate 16-CPU server with a Java heap of 54 GB. This performance is attributed to its compact data-storing mechanism, lock-free reads, optimistic writes, and intelligent lock-free caching. Xodus shines in environments with high concurrency reads, as it ensures zero contention of read operations even under write operations.
 
-## Getting started
+## Getting Started
 
-There are two different ways to deal with data, which results in two different kinds of API or _API layers_:
+With Xodus, you get the flexibility of choosing between two different API layers to manage your data:
 
-1. [Environments](https://github.com/JetBrains/xodus/wiki/Environments) are a transactional key-value storage. 
-2. [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores) describe a data model as a set of typed _entities_ with named _properties_ (attributes) and named entity _links_ (relations).
+1. [Environments](https://github.com/JetBrains/xodus/wiki/Environments) serve as a transactional key-value storage. 
+2. [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores) allow you to describe a data model as a set of typed _entities_ with named _properties_ (attributes) and named entity _links_ (relations).
 
-Before you start coding, could you choose the API layer that is most suitable for your project needs? The choice determines which set of artifacts your project depends on. Whichever API you choose, you must create an instance of `Environment`. **Entity Store** work on top of **Environment**. 
+Before diving into coding, take a moment to decide on the API layer that best fits your project requirements. This choice will determine the set of artifacts your project depends on. Regardless of your choice, you will need to create an instance of `Environment`. Note that **Entity Store** operates on top of **Environment**.
 
-Consider the simplest sample using the **Environments** layer. Start by creating an instance of `Environment`:
+To create an `Environment`, you can use the following code:
+
 ```java
-final Environment env = Environments.newInstance("/Users/me/.myAppData");
+import jetbrains.exodus.env.*;
+
+Environment environment = Environments.newInstance("/path/to/your/database");
 ```
-All Environment data is physically stored in the directory `/Users/me/.myAppData`. Create a named `Store` to store your data:
+
+And to close it:
+
 ```java
-final Store store = env.computeInTransaction(new TransactionalComputable<Store>() {
+environment.close();
+```
+
+Working with **Entity Stores** involves creating an instance of `PersistentEntityStore`. This can be done as follows:
+
+```java
+import jetbrains.exodus.entitystore.*;
+
+PersistentEntityStore entityStore = PersistentEntityStores.newInstance("/path/to/your/database");
+```
+
+To close the `PersistentEntityStore`:
+
+```java
+entityStore.close();
+```
+
+Transactions in Xodus are straightforward. Starting a transaction looks like this:
+
+```java
+final StoreTransaction txn = entityStore.beginTransaction();
+```
+
+or for a read-only transaction:
+
+```java
+final StoreTransaction txn = entityStore.beginReadonlyTransaction();
+```
+
+Ensure to finish your transactions, either by committing or aborting them:
+
+```java
+txn.commit(); // or txn.abort();
+```
+
+You can also use various utility methods to execute transactions:
+
+```java
+entityStore.executeInTransaction(new StoreTransactionalExecutable() {
     @Override
-    public Store compute(@NotNull final Transaction txn) {
-        return env.openStore("MyStore", StoreConfig.WITHOUT_DUPLICATES, txn);
+    public void execute(@NotNull final StoreTransaction txn) {
+        // your code here
     }
 });
 ```
-Here, a transactional closure is used as the simplest way to manage transactions and updates within a transaction. Once you get a `Store` object, you can put values by keys in it and get values by keys from it. On the `Environment` layer, all data is binary and untyped, and it is represented by `ByteIterable` instances. `ByteIterable` is a kind of byte array or `Iterable<Byte>`. Prepare the data and proceed with a closure to put it into the store:
-```java
-final ByteIterable key = StringBinding.stringToEntry("myKey");
-final ByteIterable value = StringBinding.stringToEntry("myValue");
 
-env.executeInTransaction(new TransactionalExecutable() {
+Entities in Xodus can have properties and blobs, and can be linked. Each property, blob, or link is identified by its name. To create an entity with a property, you could do something like this:
+
+```java
+entityStore.executeInTransaction(new StoreTransactionalExecutable() {
     @Override
-    public void execute(@NotNull final Transaction txn) {
-        store.put(txn, key, value);
+    public void execute(@NotNull final StoreTransaction txn) {
+        final Entity user = txn.newEntity("User");
+        user.setProperty("name", "John Doe");
     }
 });
 ```
-Note that here we used the `TransactionalExecutable` closure instead of `TransactionalComputable`. Unlike `TransactionalComputable`, `TransactionalExecutable` doesn't return a value. You can then can get a value by key:
-```java
-env.computeInReadonlyTransaction(new TransactionalComputable<ByteIterable>() {
-    @Override
-    public ByteIterable compute(@NotNull final Transaction txn) {
-        return store.get(txn, key);
-    }
-});
-```
-After you stop using `Environment`, invoke `env.close()`.
 
-Read more about [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores). Please look at how to [manage the dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies) of your project. 
+The strength of Xodus lies in its flexibility, performance, and ease of integration into any Java project. Get started with Xodus today and discover how it can enhance your development efficiency and product performance.
+
+For more information, please refer to the detailed guides on [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores), and managing your project's [dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies).

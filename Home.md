@@ -122,6 +122,6 @@ entityStore.executeInTransaction(new StoreTransactionalExecutable() {
 });
 ```
 
-The strength of Xodus lies in its flexibility, performance, and ease of integration into any Java project. Get started with Xodus today and discover how it can enhance your development efficiency and product performance.
+The strength of Xodus lies in its flexibility, performance, and ease of integration into any Java project. You can start with Xodus today and find out how it can boost your development efficiency and product performance.
 
-For more information, please refer to the detailed guides on [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores), and managing your project's [dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies).
+For more information, please refer to the detailed guides on [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores), managing your project's [dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies) and also [sample application](https://github.com/JetBrains/xodus/tree/master/samples/src/main/java/jetbrains/exodus/env) based on `Environment` API and [sample application](https://github.com/JetBrains/xodus/tree/master/samples/src/main/java/jetbrains/exodus/entitystore) based on `EntityStore` API.

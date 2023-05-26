@@ -34,13 +34,12 @@ With append-only modifications, modified data records become outdated and are no
 
 ## Getting started
 
-There are three different ways to deal with data, which results in three different kinds of API or _API layers_:
+There are two different ways to deal with data, which results in two different kinds of API or _API layers_:
 
 1. [Environments](https://github.com/JetBrains/xodus/wiki/Environments) are a transactional key-value storage. 
 2. [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores) describe a data model as a set of typed _entities_ with named _properties_ (attributes) and named entity _links_ (relations).
-3. [Virtual File Systems](https://github.com/JetBrains/xodus/wiki/Virtual-File-Systems) (VFS) deal transactionally with files and their contents.
 
-Before you start coding, choose the API layer that is most suitable for your project needs. The choice determines which set of artifacts your project depends on. Whichever API you chose, you have to create an instance of `Environment`. **Entity Store** and **VFS** both work on top of **Environment**. 
+Before you start coding, could you choose the API layer that is most suitable for your project needs? The choice determines which set of artifacts your project depends on. Whichever API you choose, you must create an instance of `Environment`. **Entity Store** work on top of **Environment**. 
 
 Consider the simplest sample using the **Environments** layer. Start by creating an instance of `Environment`:
 ```java
@@ -78,4 +77,4 @@ env.computeInReadonlyTransaction(new TransactionalComputable<ByteIterable>() {
 ```
 After you stop using `Environment`, invoke `env.close()`.
 
-Read more about [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores) and [Virtual File Systems](https://github.com/JetBrains/xodus/wiki/Virtual-File-Systems). See how to [manage dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies) of your project. 
+Read more about [Environments](https://github.com/JetBrains/xodus/wiki/Environments), [Entity Stores](https://github.com/JetBrains/xodus/wiki/Entity-Stores). Please look at how to [manage the dependencies](https://github.com/JetBrains/xodus/wiki/Managing-Dependencies) of your project. 
